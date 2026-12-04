@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simulation 3D — Corse-du-Sud</title>
+  <link rel="icon" href="/favicon.svg" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="banner" title="">Simulation pédagogique — monde synthétique, modèles non calibrés. Ne pas utiliser pour une décision opérationnelle.</div>
+  <div id="view"></div>
+
+  <aside id="left" class="panel">
+    <h2>Couches</h2>
+    <div id="layers"></div>
+    <h2>Météo du scénario</h2>
+    <label>Vent <span id="windV"></span><input id="wind" type="range" min="0" max="60" value="20" /></label>
+    <label>Direction (vers) <span id="wdirV"></span><input id="wdir" type="range" min="0" max="359" value="90" /></label>
+    <label>Humidité du combustible <span id="moistV"></span><input id="moist" type="range" min="3" max="25" value="8" /></label>
+    <h2>Doctrine</h2>
+    <div id="doctrine" class="doc">Chargement…</div>
+    <h2>Relief</h2>
+    <label>Exagération <span id="exagV"></span><input id="exag" type="range" min="10" max="40" value="15" /></label>
+  </aside>
+
+  <aside id="right" class="panel">
+    <div id="topbar">
+      <div><b id="clock">14:00:00</b> <span id="status"></span></div>
+      <div class="row">
+        <button id="play">⏸</button>
+        <button data-speed="1">1×</button><button data-speed="10" class="on">10×</button>
+        <button data-speed="60">60×</button><button data-speed="300">300×</button>
+      </div>
+      <div class="row">
+        <button id="report" class="big">🔥 Signaler un feu</button>
+        <button id="reset">Réinitialiser</button>
+      </div>
+      <div id="hint"></div>
+    </div>
+    <h2>Alertes et moyens engagés</h2>
+    <div id="units"></div>
+  </aside>
+
+  <section id="log" class="panel"><h2>Journal d'événements</h2><div id="logList"></div></section>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
