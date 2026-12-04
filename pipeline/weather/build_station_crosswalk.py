@@ -1,11 +1,14 @@
 """Rattache chaque poste Météo-France du département 20 (Corse) à une commune de la Corse-du-Sud (2A)
 par point-dans-polygone avec les limites IGN (S11). Sortie : data/staging/weather/station_crosswalk.csv.
-Lecture seule de data/raw ; à lancer avec python3 -I."""
-import csv, gzip, io, json, glob, os
+Meteo brute lue dans le projet externe (sim/firesim/paths.py, variable FIRE_FORCE_DATA)."""
+import csv, gzip, json, glob, os, sys
 
-ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
-GEO = os.path.join(ROOT, "data/raw/territory/s11-ign-adminexpress-wfs-2a/communes_2A.geojson")
-FILES = glob.glob(os.path.join(ROOT, "data/raw/index_weather/s08_q20_*/*.csv.gz"))
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+sys.path.insert(0, os.path.join(ROOT, "sim"))
+from firesim.paths import WEATHER_DIR  # noqa: E402
+
+GEO = os.path.join(ROOT, "data/world-raw/communes_2A.geojson")
+FILES = sorted(glob.glob(str(WEATHER_DIR / "s08_q20_*" / "*.csv.gz")))
 OUT = os.path.join(ROOT, "data/staging/weather/station_crosswalk.csv")
 
 
