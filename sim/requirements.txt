@@ -1,0 +1,14 @@
+torch>=2.2
+numpy>=1.26
+pytest>=8
+rasterio>=1.4
+pyshp>=2.3
+pyproj>=3.6
+shapely>=2.0
+osmium>=4.0
+py7zr>=0.21   # seulement pour extraire l'archive BD Foret
+ortools
+scipy
+gymnasium>=1.0
+stable-baselines3>=2.3   # seulement pour le test PPO (env RL)
+sb3-contrib>=2.3        # MaskablePPO
