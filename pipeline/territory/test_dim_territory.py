@@ -1,11 +1,11 @@
-"""Tests de la dimension territoire (type 2). Lancer : python3 -I pipeline/territory/test_dim_territory.py
+"""Tests de la dimension territoire (type 2), 7 tests. Lancer : python3 pipeline/territory/build_dim_territory.py puis python3 pipeline/territory/test_dim_territory.py
 Lit data/staging/territory/dim_territory.csv, crosswalk.csv et le GeoJSON S11 ; sort avec un code d'erreur si un test échoue."""
 import csv, json, os, sys, collections
 
-ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 dim = list(csv.DictReader(open(os.path.join(ROOT, "data/staging/territory/dim_territory.csv"), encoding="utf-8")))
 xw = list(csv.DictReader(open(os.path.join(ROOT, "data/staging/territory/crosswalk.csv"), encoding="utf-8")))
-geo = json.load(open(os.path.join(ROOT, "data/raw/territory/s11-ign-adminexpress-wfs-2a/communes_2A.geojson"), encoding="utf-8"))
+geo = json.load(open(os.path.join(ROOT, "data/world-raw/communes_2A.geojson"), encoding="utf-8"))
 failures = []
 
 
@@ -19,9 +19,15 @@ def check(name, ok, detail=""):
 keys = [d["territory_key"] for d in dim]
 check("territory_key unique", len(keys) == len(set(keys)), f"({len(keys)} lignes)")
 
-# 2. périodes valides non chevauchantes pour une même commune actuelle
+# communes absorbées (fusion, MOD 31) : elles coexistent avec la commune absorbante jusqu'à la fusion,
+# donc les tests 2 et 3 portent sur la lignée principale et le test 7 vérifie leur date de fin.
+absorbed = {x["old_code"]: x for x in xw if x["first_event_mod"] == "31"}
+
+# 2. périodes valides non chevauchantes pour une même commune actuelle (lignée principale)
 by_cur = collections.defaultdict(list)
 for d in dim:
+    if d["commune_code"] in absorbed:
+        continue
     by_cur[d["current_code"]].append((d["valid_from"], d["valid_to"], d["commune_code"]))
 overlaps = []
 for cur, periods in by_cur.items():
@@ -53,5 +59,15 @@ check("communes courantes = communes S11", codes_geo == codes_dim, f"({len(codes
 known = {d["commune_code"] for d in dim}
 missing = [x["old_code"] for x in xw if x["old_code"] not in known]
 check("correspondances : anciens codes présents", not missing, f"({len(missing)} absents)")
+
+# 7. une commune absorbée cesse d'être valide la veille de sa fusion et pointe vers la commune absorbante
+import datetime  # noqa: E402
+bad = []
+for code, x in absorbed.items():
+    last = max((d for d in dim if d["commune_code"] == code), key=lambda d: d["valid_to"])
+    eve = (datetime.datetime.strptime(x["first_change_date"], "%Y%m%d") - datetime.timedelta(days=1)).strftime("%Y%m%d")
+    if last["valid_to"] != eve or last["current_code"] != x["current_code"]:
+        bad.append(code)
+check("communes absorbées closes la veille de la fusion", not bad, f"({len(absorbed)} communes absorbées, {len(bad)} incohérentes)")
 
 sys.exit(1 if failures else 0)
