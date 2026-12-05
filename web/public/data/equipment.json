@@ -1,0 +1,146 @@
+{
+ "version": 1,
+ "note": "Jeu standard documenté, non vérifié : vitesses et rôles sont des hypothèses.",
+ "caveats": [
+  "Aucune vitesse de véhicule sourcée : toutes les vitesses de la simulation sont des hypothèses de travail.",
+  "Types de la recherche (CCFL, CCFM, CCFS, CCGC, VLHR, VSAV) : 0 publié, 1 estimé, 5 non vérifiés.",
+  "Casernes et flotte du SDIS 2A non trouvées ; effectif total fragile (chiffres variables selon les années)."
+ ],
+ "types": {
+  "CCF": {
+   "label": "Camion-citerne feux de forêt",
+   "color": 15022139,
+   "kmhRoute": 55,
+   "kmhPiste": 20,
+   "crew": 4,
+   "assumed": [
+    "kmhRoute",
+    "kmhPiste",
+    "crew"
+   ]
+  },
+  "VSAV": {
+   "label": "Véhicule de secours à personne",
+   "color": 15856113,
+   "kmhRoute": 70,
+   "kmhPiste": 0,
+   "crew": 3,
+   "assumed": [
+    "kmhRoute",
+    "kmhPiste",
+    "crew"
+   ]
+  },
+  "VLHR": {
+   "label": "Véhicule léger hors route (commandement)",
+   "color": 16032353,
+   "kmhRoute": 65,
+   "kmhPiste": 35,
+   "crew": 2,
+   "assumed": [
+    "kmhRoute",
+    "kmhPiste",
+    "crew"
+   ]
+  }
+ },
+ "vehicules": [
+  {
+   "id": "CCFL",
+   "nom": "Camion-citerne feux de forêts léger",
+   "equipage": null,
+   "eau_l": null,
+   "praticable_pistes": true,
+   "pente_max_pct": null,
+   "vitesses_kmh": {
+    "route": null,
+    "piste": null
+   },
+   "vitesses_statut": "assumed",
+   "source": "« CCF : le camion-citerne feux de forêt des sapeurs-pompiers », feuxdeforet.fr, https://www.feuxdeforet.fr/moyens-de-lutte/au-sol/camion-citerne-feux-foret-ccf/ ; « Camion-citerne feux de forêts », Wikipédia, https://fr.wikipedia.org/wiki/Camion-citerne_feux_de_for%C3%AAts",
+   "statut": "non verifie"
+  },
+  {
+   "id": "CCFM",
+   "nom": "Camion-citerne feux de forêts moyen",
+   "equipage": 4,
+   "eau_l": 4000,
+   "praticable_pistes": true,
+   "pente_max_pct": 50,
+   "vitesses_kmh": {
+    "route": null,
+    "piste": null
+   },
+   "vitesses_statut": "assumed",
+   "source": "« CCF : le camion-citerne feux de forêt des sapeurs-pompiers », feuxdeforet.fr, https://www.feuxdeforet.fr/moyens-de-lutte/au-sol/camion-citerne-feux-foret-ccf/ ; « FDF 1 - Véhicules de lutte contre les FDF / matériels de forestage » (SDIS 42, 2021), https://enasis.fr/pluginfile.php/14909/mod_label/intro/2021%20FDF%201%20V%C3%A9hicules%20de%20lutte%20et%20mat%C3%A9riels%20de%20forestage.pdf ; « Camion-citerne feux de forêts », Wikipédia, https://fr.wikipedia.org/wiki/Camion-citerne_feux_de_for%C3%AAts",
+   "statut": "non verifie"
+  },
+  {
+   "id": "CCFS",
+   "nom": "Camion-citerne feux de forêts super",
+   "equipage": 4,
+   "eau_l": 6000,
+   "praticable_pistes": true,
+   "pente_max_pct": 50,
+   "vitesses_kmh": {
+    "route": null,
+    "piste": null
+   },
+   "vitesses_statut": "assumed",
+   "source": "« FDF 1 - Véhicules de lutte contre les FDF / matériels de forestage » (SDIS 42, 2021), https://enasis.fr/pluginfile.php/14909/mod_label/intro/2021%20FDF%201%20V%C3%A9hicules%20de%20lutte%20et%20mat%C3%A9riels%20de%20forestage.pdf ; « CCF : le camion-citerne feux de forêt des sapeurs-pompiers », feuxdeforet.fr, https://www.feuxdeforet.fr/moyens-de-lutte/au-sol/camion-citerne-feux-foret-ccf/ ; « Camion citerne feux de forêts », techno-science.net, https://www.techno-science.net/definition/13534.html",
+   "statut": "estime"
+  },
+  {
+   "id": "CCGC",
+   "nom": "Camion-citerne grande capacité",
+   "equipage": null,
+   "eau_l": null,
+   "praticable_pistes": null,
+   "pente_max_pct": null,
+   "vitesses_kmh": {
+    "route": null,
+    "piste": null
+   },
+   "vitesses_statut": "assumed",
+   "source": "aucune",
+   "statut": "non verifie"
+  },
+  {
+   "id": "VLHR",
+   "nom": "Véhicule léger hors route (véhicule de liaison / chef de groupe feux de forêts)",
+   "equipage": null,
+   "eau_l": null,
+   "praticable_pistes": null,
+   "pente_max_pct": null,
+   "vitesses_kmh": {
+    "route": null,
+    "piste": null
+   },
+   "vitesses_statut": "assumed",
+   "source": "aucune",
+   "statut": "non verifie"
+  },
+  {
+   "id": "VSAV",
+   "nom": "Véhicule de secours et d'assistance aux victimes",
+   "equipage": null,
+   "eau_l": null,
+   "praticable_pistes": null,
+   "pente_max_pct": null,
+   "vitesses_kmh": {
+    "route": null,
+    "piste": null
+   },
+   "vitesses_statut": "assumed",
+   "source": "aucune",
+   "statut": "non verifie"
+  }
+ ],
+ "sdis_2a": {
+  "casernes": null,
+  "effectif_total": 1581,
+  "flotte": [],
+  "source": "« Les statistiques des services d'incendie et de secours », édition 2025 (chiffres 2024), DGSCGC, tableau annexe par département, ligne 2a Corse-du-Sud : 214 SPP-SPM (SSSM compris) + 1 367 SPV (SSSM compris) ; 92 personnels non sapeurs-pompiers non comptés ; copie consultée : https://www.faceaurisque.com/wp-content/uploads/2025/12/Statistiques-interventions-Sdis-edition-2025-sur-annee-2024_compressed.pdf",
+  "statut": "publie"
+ }
+}
