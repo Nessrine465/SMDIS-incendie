@@ -1,0 +1,821 @@
+{
+ "version": 1,
+ "thresholds": {
+  "assumed": true,
+  "note": "Seuils de classement hypothétiques (non sourcés) : à faire valider par un officier FDF.",
+  "vent_kmh": {
+   "faible_max": 15,
+   "modere_max": 30
+  },
+  "taille_ha": {
+   "naissant_max": 1,
+   "petit_max": 10,
+   "moyen_max": 100
+  }
+ },
+ "caveats": [
+  "Règles « publié » : tirées de documents secondaires (SDIS 42, ODO Ain, ECASC Valabre, DGSCGC) ; le guide national n'a pas pu être lu.",
+  "Aucun ordre d'opérations du SDIS 2A n'a été trouvé : à faire valider par un officier FDF du SDIS 2A.",
+  "Règles « interprété » : déductions de l'auteur, non officielles.",
+  "Situations non couvertes : pente et relief, engin piégé, saute de vent, largages aériens, lignes HT, victimes, manque d'eau, nuit, perte radio.",
+  "Seuils vent / taille de feu : hypothèses non sourcées. Prévision de surface du modèle non calibrée."
+ ],
+ "rules": [
+  {
+   "id": "T01",
+   "titre": "Feu naissant : attaque immédiate et massive",
+   "conditions": {
+    "taille_feu": [
+     "naissant"
+    ],
+    "vent": [
+     "faible",
+     "modere"
+    ],
+    "acces": [
+     "route",
+     "piste"
+    ],
+    "enjeux": [
+     "aucun",
+     "habitations",
+     "infrastructures"
+    ],
+    "renforts_delai_min": [
+     "moins_de_15",
+     "15_a_30",
+     "plus_de_30"
+    ]
+   },
+   "action": "attaquer",
+   "consigne": "Attaquez le feu immédiatement avec le premier engin sur place, sans attendre les renforts, et rendez compte de votre engagement.",
+   "justification": "La doctrine fait de la maîtrise des éclosions au stade initial par une attaque rapide et massive des feux naissants le principe général d'engagement ; l'échec de l'attaque initiale ouvre la voie aux développements catastrophiques.",
+   "securite": "Gardez l'engin orienté vers l'itinéraire de sortie et laissez le passage libre aux autres engins.",
+   "source": "Ordre départemental d'opérations - FOS Feux de forêts et d'espaces naturels combustibles (FDF), SDIS de la Loire (SDIS 42), mai 2021, https://enasis.fr/pluginfile.php/14908/mod_label/intro/ODO%20FDF%202021.pdf (lien ouvert) ; FDF 2 - MGO et choix du type d'attaque, FOS FDF 2021, SDIS 42, 2021, https://enasis.fr/pluginfile.php/14953/mod_label/intro/2021%20FDF%202%20MGO%20choix%20du%20type%20dattaque.pdf (lien ouvert)",
+   "statut": "publie"
+  },
+  {
+   "id": "T02",
+   "titre": "Feu naissant par vent fort : attaque prioritaire et demande de renforts",
+   "conditions": {
+    "taille_feu": [
+     "naissant"
+    ],
+    "vent": [
+     "fort"
+    ],
+    "acces": [
+     "route",
+     "piste"
+    ],
+    "enjeux": [
+     "aucun",
+     "habitations",
+     "infrastructures"
+    ],
+    "renforts_delai_min": [
+     "moins_de_15",
+     "15_a_30",
+     "plus_de_30"
+    ]
+   },
+   "action": "attaquer",
+   "consigne": "Attaquez le feu naissant par l'arrière et les flancs, demandez immédiatement des renforts et ne vous placez jamais devant la tête du feu.",
+   "justification": "L'attaque des feux naissants reste prioritaire sur toute autre forme d'intervention ; par vent fort, l'attaque de front n'est pas possible, d'où une attaque par les flancs et une montée en puissance anticipée.",
+   "securite": "Ne vous engagez pas en avant du front de flammes ; surveillez les sautes de feu.",
+   "source": "Protection de la forêt contre l'incendie - Chef de groupe feux de forêts FDF 3, version 06.1, École d'application de sécurité civile (ECASC) Valabre, année non vérifiée, https://enasis.fr/pluginfile.php/14908/mod_label/intro/0%20Guide%20Strategie%20Gale.pdf (lien ouvert) ; FDF 2 - MGO et choix du type d'attaque, SDIS 42, 2021, https://enasis.fr/pluginfile.php/14953/mod_label/intro/2021%20FDF%202%20MGO%20choix%20du%20type%20dattaque.pdf (lien ouvert)",
+   "statut": "interprete"
+  },
+  {
+   "id": "T03",
+   "titre": "Reconnaissance rapide à l'arrivée",
+   "conditions": {
+    "taille_feu": [
+     "naissant",
+     "petit",
+     "moyen",
+     "grand"
+    ],
+    "vent": [
+     "faible",
+     "modere",
+     "fort"
+    ],
+    "acces": [
+     "route",
+     "piste",
+     "difficile"
+    ],
+    "enjeux": [
+     "aucun",
+     "habitations",
+     "infrastructures"
+    ],
+    "renforts_delai_min": [
+     "moins_de_15",
+     "15_a_30",
+     "plus_de_30"
+    ]
+   },
+   "action": "surveiller",
+   "consigne": "Effectuez une reconnaissance rapide : analysez la végétation, le relief, le vent, les enjeux menacés et les accès, puis transmettez un premier bilan et vos demandes de moyens.",
+   "justification": "La reconnaissance doit être rapide pour analyser la situation, lancer les réactions immédiates et faire les choix prioritaires (renforts, défense de points sensibles) ; elle se poursuit tout au long du sinistre.",
+   "securite": "Repérez dès la reconnaissance les itinéraires de repli et les zones de mise à l'abri.",
+   "source": "FDF 2 - MGO et choix du type d'attaque, FOS FDF 2021, SDIS 42, 2021, https://enasis.fr/pluginfile.php/14953/mod_label/intro/2021%20FDF%202%20MGO%20choix%20du%20type%20dattaque.pdf (lien ouvert)",
+   "statut": "publie"
+  },
+  {
+   "id": "T04",
+   "titre": "Petit feu, vent faible à modéré : attaque de flanc",
+   "conditions": {
+    "taille_feu": [
+     "petit",
+     "moyen"
+    ],
+    "vent": [
+     "faible",
+     "modere"
+    ],
+    "acces": [
+     "route",
+     "piste"
+    ],
+    "enjeux": [
+     "aucun"
+    ],
+    "renforts_delai_min": [
+     "moins_de_15",
+     "15_a_30",
+     "plus_de_30"
+    ]
+   },
+   "action": "attaquer",
+   "consigne": "Engagez-vous sur l'avant du flanc le plus défavorable et remontez-le jusqu'à la tête pour stopper la propagation.",
+   "justification": "L'attaque de flanc est la manœuvre offensive de référence : agressive et mobile, elle permet d'abattre les flammes et de fixer le feu.",
+   "securite": "Conservez la mobilité de l'engin et un itinéraire de repli.",
+   "source": "FDF 2 - MGO et choix du type d'attaque, FOS FDF 2021, SDIS 42, 2021, https://enasis.fr/pluginfile.php/14953/mod_label/intro/2021%20FDF%202%20MGO%20choix%20du%20type%20dattaque.pdf (lien ouvert)",
+   "statut": "publie"
+  },
+  {
+   "id": "T05",
+   "titre": "Attaque de front seulement par vent nul à modéré",
+   "conditions": {
+    "taille_feu": [
+     "naissant",
+     "petit"
+    ],
+    "vent": [
+     "faible",
+     "modere"
+    ],
+    "acces": [
+     "route",
+     "piste"
+    ],
+    "enjeux": [
+     "aucun",
+     "habitations",
+     "infrastructures"
+    ],
+    "renforts_delai_min": [
+     "moins_de_15"
+    ]
+   },
+   "action": "attaquer",
+   "consigne": "Si vos moyens en eau sont suffisants, cassez la tête du feu par l'extérieur puis progressez sur les flancs.",
+   "justification": "L'attaque de front n'est possible que si le vent est nul à modéré et sous réserve de moyens matériels suffisants ; elle vise à fixer le feu le plus vite possible.",
+   "securite": "Adaptez la manœuvre à la capacité en eau de l'engin et assurez la continuité de l'alimentation.",
+   "source": "FDF 2 - MGO et choix du type d'attaque, FOS FDF 2021, SDIS 42, 2021, https://enasis.fr/pluginfile.php/14953/mod_label/intro/2021%20FDF%202%20MGO%20choix%20du%20type%20dattaque.pdf (lien ouvert)",
+   "statut": "publie"
+  },
+  {
+   "id": "T06",
+   "titre": "Vent fort : pas d'attaque de front",
+   "conditions": {
+    "taille_feu": [
+     "petit",
+     "moyen",
+     "grand"
+    ],
+    "vent": [
+     "fort"
+    ],
+    "acces": [
+     "route",
+     "piste",
+     "difficile"
+    ],
+    "enjeux": [
+     "aucun",
+     "habitations",
+     "infrastructures"
+    ],
+    "renforts_delai_min": [
+     "moins_de_15",
+     "15_a_30",
+     "plus_de_30"
+    ]
+   },
+   "action": "tenir",
+   "consigne": "N'attaquez pas la tête du feu ; travaillez sur les flancs ou attendez le feu sur une zone d'appui choisie.",
+   "justification": "L'attaque de front est réservée aux vents nuls à modérés ; au-delà, les manœuvres de flanc ou défensives doivent être privilégiées.",
+   "securite": "Aucun personnel en avant de la tête du feu.",
+   "source": "FDF 2 - MGO et choix du type d'attaque, FOS FDF 2021, SDIS 42, 2021, https://enasis.fr/pluginfile.php/14953/mod_label/intro/2021%20FDF%202%20MGO%20choix%20du%20type%20dattaque.pdf (lien ouvert)",
+   "statut": "publie"
+  },
+  {
+   "id": "T09",
+   "titre": "Anticiper la montée en puissance",
+   "conditions": {
+    "taille_feu": [
+     "petit",
+     "moyen",
+     "grand"
+    ],
+    "vent": [
+     "faible",
+     "modere",
+     "fort"
+    ],
+    "acces": [
+     "route",
+     "piste",
+     "difficile"
+    ],
+    "enjeux": [
+     "aucun",
+     "habitations",
+     "infrastructures"
+    ],
+    "renforts_delai_min": [
+     "15_a_30",
+     "plus_de_30"
+    ]
+   },
+   "action": "tenir",
+   "consigne": "Demandez dès maintenant les renforts nécessaires (groupes d'intervention, moyens aériens) sans attendre que la situation se dégrade.",
+   "justification": "La montée en puissance du dispositif de lutte doit être anticipée au plus tôt par le COS et le CODIS.",
+   "securite": "",
+   "source": "Ordre départemental d'opérations - FOS Feux de forêts et d'espaces naturels combustibles (FDF), SDIS 42, mai 2021, https://enasis.fr/pluginfile.php/14908/mod_label/intro/ODO%20FDF%202021.pdf (lien ouvert)",
+   "statut": "publie"
+  },
+  {
+   "id": "T10",
+   "titre": "Feu d'interface : défense des points sensibles",
+   "conditions": {
+    "taille_feu": [
+     "petit",
+     "moyen",
+     "grand"
+    ],
+    "vent": [
+     "faible",
+     "modere",
+     "fort"
+    ],
+    "acces": [
+     "route",
+     "piste"
+    ],
+    "enjeux": [
+     "habitations"
+    ],
+    "renforts_delai_min": [
+     "moins_de_15",
+     "15_a_30",
+     "plus_de_30"
+    ]
+   },
+   "action": "proteger",
+   "consigne": "Positionnez-vous pour défendre les habitations menacées et attendez le feu à leur hauteur plutôt que d'aller le chercher.",
+   "justification": "La défense de points sensibles est une manœuvre défensive qui consiste à attendre le feu pour protéger les enjeux définis par le COS (habitations, ERP, etc.) ; la protection des personnes et des biens reste la priorité.",
+   "securite": "Choisissez une position abritée, côté opposé au feu, avec un repli possible.",
+   "source": "FDF 2 - MGO et choix du type d'attaque, FOS FDF 2021, SDIS 42, 2021, https://enasis.fr/pluginfile.php/14953/mod_label/intro/2021%20FDF%202%20MGO%20choix%20du%20type%20dattaque.pdf (lien ouvert)",
+   "statut": "publie",
+   "caveat": "T10, T11 et T12 peuvent se déclencher ensemble : aucun ordre de priorité n'est défini."
+  },
+  {
+   "id": "T11",
+   "titre": "Habitations menacées : confinement plutôt qu'évacuation",
+   "conditions": {
+    "taille_feu": [
+     "petit",
+     "moyen",
+     "grand"
+    ],
+    "vent": [
+     "faible",
+     "modere",
+     "fort"
+    ],
+    "acces": [
+     "route",
+     "piste",
+     "difficile"
+    ],
+    "enjeux": [
+     "habitations"
+    ],
+    "renforts_delai_min": [
+     "moins_de_15",
+     "15_a_30",
+     "plus_de_30"
+    ]
+   },
+   "action": "proteger",
+   "consigne": "Faites confiner les occupants dans les constructions en dur : fermez tous les ouvrants, écartez les objets combustibles des façades et, si possible, mettez en place un établissement alimenté.",
+   "justification": "Le confinement doit rester la règle et l'évacuation l'exception, car les victimes se comptent le plus souvent parmi les personnes surprises par le feu lors de déplacements.",
+   "securite": "N'organisez pas d'évacuation sur une route menacée par le feu.",
+   "source": "FDF 2 - MGO et choix du type d'attaque, FOS FDF 2021, SDIS 42, 2021, https://enasis.fr/pluginfile.php/14953/mod_label/intro/2021%20FDF%202%20MGO%20choix%20du%20type%20dattaque.pdf (lien ouvert) ; Protection de la forêt contre l'incendie - Chef de groupe FDF 3, version 06.1, ECASC Valabre, année non vérifiée, https://enasis.fr/pluginfile.php/14908/mod_label/intro/0%20Guide%20Strategie%20Gale.pdf (lien ouvert)",
+   "statut": "publie",
+   "caveat": "T10, T11 et T12 peuvent se déclencher ensemble : aucun ordre de priorité n'est défini."
+  },
+  {
+   "id": "T12",
+   "titre": "Site indéfendable ou structure légère : évacuation anticipée",
+   "conditions": {
+    "taille_feu": [
+     "moyen",
+     "grand"
+    ],
+    "vent": [
+     "modere",
+     "fort"
+    ],
+    "acces": [
+     "route",
+     "piste"
+    ],
+    "enjeux": [
+     "habitations"
+    ],
+    "renforts_delai_min": [
+     "15_a_30",
+     "plus_de_30"
+    ]
+   },
+   "action": "proteger",
+   "consigne": "Signalez au COS les sites vulnérables (campings, habitat léger, absence de débroussaillement ou de point d'eau) pour une mise en sécurité anticipée des occupants, avant l'arrivée du feu.",
+   "justification": "L'évacuation est l'exception, limitée aux sites présentant une vulnérabilité spécifique (habitat en structure légère) ou indéfendables faute d'accès en sécurité, de débroussaillement ou de points d'eau.",
+   "securite": "Aucune évacuation lorsque le feu est proche : préférez alors la mise à l'abri sur place.",
+   "source": "Ordre départemental d'opérations Feux de forêts et d'espaces naturels, Préfecture de l'Ain / SDIS 01, édition 2023, https://www.ain.gouv.fr/contenu/telechargement/22737/157407/file/OD%20Feu%20de%20for%C3%AAts.pdf (lien ouvert)",
+   "statut": "publie",
+   "caveat": "T10, T11 et T12 peuvent se déclencher ensemble : aucun ordre de priorité n'est défini."
+  },
+  {
+   "id": "T13",
+   "titre": "Infrastructures menacées : défense de point sensible",
+   "conditions": {
+    "taille_feu": [
+     "petit",
+     "moyen",
+     "grand"
+    ],
+    "vent": [
+     "faible",
+     "modere",
+     "fort"
+    ],
+    "acces": [
+     "route",
+     "piste"
+    ],
+    "enjeux": [
+     "infrastructures"
+    ],
+    "renforts_delai_min": [
+     "moins_de_15",
+     "15_a_30",
+     "plus_de_30"
+    ]
+   },
+   "action": "proteger",
+   "consigne": "Protégez l'infrastructure désignée par le COS (relais, poste électrique, industrie) en vous établissant à son abord et en attendant le feu.",
+   "justification": "Les points sensibles incluent les relais hertziens, points de distribution d'énergie et industries, dont la perte affecte la continuité de l'activité humaine.",
+   "securite": "Faites signaler les risques propres au site (électrique, gaz) avant de vous établir.",
+   "source": "FDF 2 - MGO et choix du type d'attaque, FOS FDF 2021, SDIS 42, 2021, https://enasis.fr/pluginfile.php/14953/mod_label/intro/2021%20FDF%202%20MGO%20choix%20du%20type%20dattaque.pdf (lien ouvert)",
+   "statut": "publie"
+  },
+  {
+   "id": "T14",
+   "titre": "Piste forestière comme ligne d'appui statique",
+   "conditions": {
+    "taille_feu": [
+     "moyen",
+     "grand"
+    ],
+    "vent": [
+     "modere",
+     "fort"
+    ],
+    "acces": [
+     "piste"
+    ],
+    "enjeux": [
+     "aucun",
+     "habitations",
+     "infrastructures"
+    ],
+    "renforts_delai_min": [
+     "moins_de_15",
+     "15_a_30"
+    ]
+   },
+   "action": "tenir",
+   "consigne": "Positionnez les engins sur la piste choisie comme zone d'appui, espacés sur ordre, et attendez le feu pour l'arrêter sur cette ligne.",
+   "justification": "La ligne d'appui statique combat le sinistre sur une zone reconnue et préparée à l'avance, choisie pour ses qualités favorisant l'arrêt du feu.",
+   "securite": "Évitez les pistes en impasse et les passages sous couvert végétal continu ; surveillez les sautes de feu en arrière de la ligne.",
+   "source": "FDF 2 - MGO et choix du type d'attaque, FOS FDF 2021, SDIS 42, 2021, https://enasis.fr/pluginfile.php/14953/mod_label/intro/2021%20FDF%202%20MGO%20choix%20du%20type%20dattaque.pdf (lien ouvert) ; Guide des équipements de défense de la forêt contre l'incendie, Préfecture du Var, 3e version, année non vérifiée, https://www.var.gouv.fr/contenu/telechargement/27275/186092/file/guide_complet_dfci.pdf (lien ouvert)",
+   "statut": "publie"
+  },
+  {
+   "id": "T15",
+   "titre": "Piste forestière comme ligne d'appui dynamique",
+   "conditions": {
+    "taille_feu": [
+     "petit",
+     "moyen"
+    ],
+    "vent": [
+     "faible",
+     "modere"
+    ],
+    "acces": [
+     "piste"
+    ],
+    "enjeux": [
+     "aucun",
+     "habitations",
+     "infrastructures"
+    ],
+    "renforts_delai_min": [
+     "moins_de_15",
+     "15_a_30"
+    ]
+   },
+   "action": "attaquer",
+   "consigne": "Progressez en colonne sur la piste, espacés sur ordre, et traitez la lisière avec les lances en roulant.",
+   "justification": "La ligne d'appui dynamique fait progresser les engins en colonne en utilisant les lances en roulant (lance canon ou lance depuis la cabine).",
+   "securite": "Maintenez les distances entre engins et ne bloquez pas la piste.",
+   "source": "FDF 2 - MGO et choix du type d'attaque, FOS FDF 2021, SDIS 42, 2021, https://enasis.fr/pluginfile.php/14953/mod_label/intro/2021%20FDF%202%20MGO%20choix%20du%20type%20dattaque.pdf (lien ouvert)",
+   "statut": "publie"
+  },
+  {
+   "id": "T16",
+   "titre": "Laisser les accès libres",
+   "conditions": {
+    "taille_feu": [
+     "naissant",
+     "petit",
+     "moyen",
+     "grand"
+    ],
+    "vent": [
+     "faible",
+     "modere",
+     "fort"
+    ],
+    "acces": [
+     "route",
+     "piste"
+    ],
+    "enjeux": [
+     "aucun",
+     "habitations",
+     "infrastructures"
+    ],
+    "renforts_delai_min": [
+     "moins_de_15",
+     "15_a_30",
+     "plus_de_30"
+    ]
+   },
+   "action": "tenir",
+   "consigne": "Stationnez votre engin de façon à laisser l'accès libre aux autres camions-citernes feux de forêts.",
+   "justification": "Le dispositif déployé doit conserver mobilité et rapidité de déplacement ; le chef d'agrès veille à ce que son engin laisse les accès aux autres engins.",
+   "securite": "Engin prêt à repartir, orienté dans le sens du repli.",
+   "source": "FDF 2 - MGO et choix du type d'attaque, FOS FDF 2021, SDIS 42, 2021, https://enasis.fr/pluginfile.php/14953/mod_label/intro/2021%20FDF%202%20MGO%20choix%20du%20type%20dattaque.pdf (lien ouvert)",
+   "statut": "publie"
+  },
+  {
+   "id": "T18",
+   "titre": "Coupes tactiques (abattage d'arbres) : sur réquisition du préfet",
+   "conditions": {
+    "taille_feu": [
+     "moyen",
+     "grand"
+    ],
+    "vent": [
+     "faible",
+     "modere",
+     "fort"
+    ],
+    "acces": [
+     "route",
+     "piste"
+    ],
+    "enjeux": [
+     "aucun",
+     "habitations",
+     "infrastructures"
+    ],
+    "renforts_delai_min": [
+     "15_a_30",
+     "plus_de_30"
+    ]
+   },
+   "action": "couper",
+   "consigne": "Proposez au COS une coupe tactique en bordure de la zone d'appui ; n'abattez les arbres qu'une fois la réquisition ordonnée par le préfet.",
+   "justification": "Depuis la loi du 10 juillet 2023, l'article L. 131-3 du code forestier prévoit que le représentant de l'État dans le département, sur proposition du COS, peut faire procéder par réquisition à des coupes tactiques.",
+   "securite": "Balisez la zone d'abattage et éloignez les personnels non concernés.",
+   "source": "Loi n° 2023-580 du 10 juillet 2023 visant à renforcer la prévention et la lutte contre l'intensification et l'extension du risque incendie, article 56 (modifiant l'art. L. 131-3 du code forestier), Journal officiel, 2023, https://www.occitanie.developpement-durable.gouv.fr/IMG/pdf/loi_20230711_0159_0002_loi2053_580_prev_lutte_incendie-1.pdf (lien ouvert)",
+   "statut": "publie",
+   "caveat": "Numéro d'article de la loi 2023-580 non vérifié (lien Légifrance en 403)."
+  },
+  {
+   "id": "T20",
+   "titre": "Contre-feu : décision du COS uniquement",
+   "conditions": {
+    "taille_feu": [
+     "moyen",
+     "grand"
+    ],
+    "vent": [
+     "faible",
+     "modere"
+    ],
+    "acces": [
+     "route",
+     "piste"
+    ],
+    "enjeux": [
+     "aucun",
+     "habitations",
+     "infrastructures"
+    ],
+    "renforts_delai_min": [
+     "15_a_30",
+     "plus_de_30"
+    ]
+   },
+   "action": "contre_feu",
+   "consigne": "N'allumez aucun feu de votre propre initiative : le contre-feu est ordonné par le commandant des opérations de secours et mis en œuvre par un cadre ou une équipe feux tactiques, le long d'une zone d'appui.",
+   "justification": "Le code forestier (issu de la loi de modernisation de la sécurité civile de 2004) permet au COS de recourir à des feux tactiques, même sans autorisation du propriétaire ; le cadre feux tactiques en apprécie la faisabilité et propose la manœuvre au COS.",
+   "securite": "Disposez des moyens d'extinction le long de la zone d'appui pour contrôler l'allumage et les sautes de feu.",
+   "source": "Les feux tactiques, Fiche thématique feux de forêt, DGSCGC, juin 2020, https://www.var.gouv.fr/contenu/telechargement/11258/100751/file/les-feux-tactiques.pdf (lien ouvert) ; Info DFCI n° 53 « Le feu contre le feu », Cemagref, novembre 2004, https://recover.paca.hub.inrae.fr/content/download/4152/39353?version=1 (lien ouvert)",
+   "statut": "publie"
+  },
+  {
+   "id": "T21",
+   "titre": "Brûlage tactique pour canaliser un flanc ou traiter une lisière",
+   "conditions": {
+    "taille_feu": [
+     "petit",
+     "moyen",
+     "grand"
+    ],
+    "vent": [
+     "faible",
+     "modere"
+    ],
+    "acces": [
+     "route",
+     "piste"
+    ],
+    "enjeux": [
+     "aucun",
+     "habitations",
+     "infrastructures"
+    ],
+    "renforts_delai_min": [
+     "moins_de_15",
+     "15_a_30",
+     "plus_de_30"
+    ]
+   },
+   "action": "contre_feu",
+   "consigne": "Sur ordre du COS uniquement, appuyez l'équipe feux tactiques qui allume le long de la zone d'appui pour canaliser le flanc ou éteindre une lisière qui menace de reprendre.",
+   "justification": "Le brûlage tactique consiste, par un allumage le long d'une zone d'appui, à canaliser le flanc d'un incendie ou à terminer l'extinction d'une lisière présentant des risques de reprise ; il relève de l'autorité du COS.",
+   "securite": "Positionnez des moyens d'extinction le long de la zone d'appui pendant toute l'opération.",
+   "source": "Info DFCI n° 53 « Le feu contre le feu », Cemagref, novembre 2004, https://recover.paca.hub.inrae.fr/content/download/4152/39353?version=1 (lien ouvert)",
+   "statut": "publie"
+  },
+  {
+   "id": "T22",
+   "titre": "Renoncer au feu tactique si les conditions sont défavorables",
+   "conditions": {
+    "taille_feu": [
+     "moyen",
+     "grand"
+    ],
+    "vent": [
+     "fort"
+    ],
+    "acces": [
+     "route",
+     "piste",
+     "difficile"
+    ],
+    "enjeux": [
+     "aucun",
+     "habitations",
+     "infrastructures"
+    ],
+    "renforts_delai_min": [
+     "moins_de_15",
+     "15_a_30",
+     "plus_de_30"
+    ]
+   },
+   "action": "tenir",
+   "consigne": "N'engagez pas de feu tactique lorsque le cadre feux tactiques juge les conditions défavorables, notamment pour la sécurité ; tenez la zone d'appui avec les moyens classiques.",
+   "justification": "Le cadre feux tactiques doit parfois renoncer à toute proposition lorsque les conditions ne sont pas favorables, notamment celles relatives à la sécurité.",
+   "securite": "Aucun allumage sans validation du COS.",
+   "source": "Les feux tactiques, Fiche thématique feux de forêt, DGSCGC, juin 2020, https://www.var.gouv.fr/contenu/telechargement/11258/100751/file/les-feux-tactiques.pdf (lien ouvert)",
+   "statut": "publie"
+  },
+  {
+   "id": "T24",
+   "titre": "Accès impossible aux engins : ne pas engager d'engin, demander des moyens spécialisés",
+   "conditions": {
+    "taille_feu": [
+     "naissant",
+     "petit",
+     "moyen",
+     "grand"
+    ],
+    "vent": [
+     "faible",
+     "modere",
+     "fort"
+    ],
+    "acces": [
+     "difficile"
+    ],
+    "enjeux": [
+     "aucun"
+    ],
+    "renforts_delai_min": [
+     "moins_de_15",
+     "15_a_30",
+     "plus_de_30"
+    ]
+   },
+   "action": "surveiller",
+   "consigne": "N'engagez pas l'engin hors piste : surveillez le feu depuis un point sûr et demandez des moyens adaptés (aériens, détachement héliporté ou spécialisé dans les longs établissements).",
+   "justification": "Les détachements d'intervention spécialisés et héliportés existent précisément pour les zones inaccessibles aux moyens terrestres conventionnels.",
+   "securite": "Aucune progression à pied isolée vers le feu.",
+   "source": "FDF 2 - MGO et choix du type d'attaque, FOS FDF 2021, SDIS 42, 2021, https://enasis.fr/pluginfile.php/14953/mod_label/intro/2021%20FDF%202%20MGO%20choix%20du%20type%20dattaque.pdf (lien ouvert)",
+   "statut": "interprete"
+  },
+  {
+   "id": "T26",
+   "titre": "Brûlage tactique pour créer une zone refuge",
+   "conditions": {
+    "taille_feu": [
+     "moyen",
+     "grand"
+    ],
+    "vent": [
+     "modere",
+     "fort"
+    ],
+    "acces": [
+     "piste",
+     "difficile"
+    ],
+    "enjeux": [
+     "aucun"
+    ],
+    "renforts_delai_min": [
+     "15_a_30",
+     "plus_de_30"
+    ]
+   },
+   "action": "contre_feu",
+   "consigne": "Sur ordre du COS et avec l'équipe feux tactiques, créez une zone refuge brûlée pour mettre le personnel en sécurité face à une situation menaçante.",
+   "justification": "Le brûlage tactique peut servir à créer, en situation menaçante, une zone refuge pour mettre en sécurité du personnel.",
+   "securite": "Regroupez tout le personnel dans la zone refuge avant l'arrivée du front.",
+   "source": "Info DFCI n° 53 « Le feu contre le feu », Cemagref, novembre 2004, https://recover.paca.hub.inrae.fr/content/download/4152/39353?version=1 (lien ouvert) ; Les feux tactiques, Fiche thématique feux de forêt, DGSCGC, juin 2020, https://www.var.gouv.fr/contenu/telechargement/11258/100751/file/les-feux-tactiques.pdf (lien ouvert)",
+   "statut": "publie"
+  },
+  {
+   "id": "T27",
+   "titre": "Feu fixé : traitement et noyage des lisières",
+   "conditions": {
+    "taille_feu": [
+     "naissant",
+     "petit",
+     "moyen",
+     "grand"
+    ],
+    "vent": [
+     "faible",
+     "modere"
+    ],
+    "acces": [
+     "route",
+     "piste",
+     "difficile"
+    ],
+    "enjeux": [
+     "aucun",
+     "habitations",
+     "infrastructures"
+    ],
+    "renforts_delai_min": [
+     "moins_de_15",
+     "15_a_30",
+     "plus_de_30"
+    ]
+   },
+   "action": "attaquer",
+   "consigne": "Noyez la totalité des lisières et séparez le combustible de la partie brûlée à la pelle ou au râteau pour éviter toute reprise.",
+   "justification": "Après avoir fixé puis maîtrisé le feu, l'extinction consiste à éviter toute reprise sous l'effet du vent par un noyage complet des lisières.",
+   "securite": "",
+   "source": "FDF 2 - MGO et choix du type d'attaque, FOS FDF 2021, SDIS 42, 2021, https://enasis.fr/pluginfile.php/14953/mod_label/intro/2021%20FDF%202%20MGO%20choix%20du%20type%20dattaque.pdf (lien ouvert)",
+   "statut": "publie"
+  },
+  {
+   "id": "T28",
+   "titre": "Surveillance après extinction",
+   "conditions": {
+    "taille_feu": [
+     "petit",
+     "moyen",
+     "grand"
+    ],
+    "vent": [
+     "faible",
+     "modere",
+     "fort"
+    ],
+    "acces": [
+     "route",
+     "piste",
+     "difficile"
+    ],
+    "enjeux": [
+     "aucun",
+     "habitations",
+     "infrastructures"
+    ],
+    "renforts_delai_min": [
+     "moins_de_15",
+     "15_a_30",
+     "plus_de_30"
+    ]
+   },
+   "action": "surveiller",
+   "consigne": "Maintenez du personnel et du matériel sur place pour surveiller les lisières ; laissez les établissements en place si la météo est défavorable.",
+   "justification": "La phase de surveillance est indispensable, notamment en cas de vent attendu ; en cas de météo défavorable, les établissements peuvent être maintenus sur place.",
+   "securite": "",
+   "source": "FDF 2 - MGO et choix du type d'attaque, FOS FDF 2021, SDIS 42, 2021, https://enasis.fr/pluginfile.php/14953/mod_label/intro/2021%20FDF%202%20MGO%20choix%20du%20type%20dattaque.pdf (lien ouvert)",
+   "statut": "publie"
+  }
+ ],
+ "excluded": [
+  {
+   "id": "T07",
+   "titre": "Front violent ou flanc inaccessible : percée de flanc",
+   "statut": "publie",
+   "source": "FDF 2 - MGO et choix du type d'attaque, FOS FDF 2021, SDIS 42, 2021, https://enasis.fr/pluginfile.php/14953/mod_label/intro/2021%20FDF%202%20MGO%20choix%20du%20type%20dattaque.pdf (lien ouvert)",
+   "reason": "Contredit T06 (tête du feu par vent fort) ; consigne jugée douteuse à la relecture croisée."
+  },
+  {
+   "id": "T08",
+   "titre": "Attente de renforts sans engagement",
+   "statut": "non verifie",
+   "source": "aucune",
+   "reason": "Aucune source (statut non vérifié) : ne pas afficher comme consigne."
+  },
+  {
+   "id": "T17",
+   "titre": "Coupure de combustible par forestage",
+   "statut": "publie",
+   "source": "FDF 2 - MGO et choix du type d'attaque, FOS FDF 2021, SDIS 42, 2021, https://enasis.fr/pluginfile.php/14953/mod_label/intro/2021%20FDF%202%20MGO%20choix%20du%20type%20dattaque.pdf (lien ouvert)",
+   "reason": "Consigne douteuse : forestage sans ordre du COS et personnel en avant du feu (contredit T02/T06)."
+  },
+  {
+   "id": "T19",
+   "titre": "Débroussaillement d'urgence autour d'un point sensible",
+   "statut": "non verifie",
+   "source": "aucune",
+   "reason": "Aucune source (statut non vérifié) : ne pas afficher comme consigne."
+  },
+  {
+   "id": "T23",
+   "titre": "Feu trop intense (végétation haute, dense, sèche) : manœuvre défensive",
+   "statut": "publie",
+   "source": "FDF 1 - Milieu forestier, types de feux, procédés d'extinction, FOS FDF 2021, SDIS 42, 2021, https://enasis.fr/pluginfile.php/14909/mod_label/intro/2021%20FDF%201%20Milieu%20forestier%20-%20types%20de%20feu%20-%20proc%C3%A9d%C3%A9s%20dextinction.pdf (lien ouvert) ; Protection de la forêt contre l'incendie - Chef de groupe FDF 3, version 06.1, ECASC Valabre, année non vérifiée, https://enasis.fr/pluginfile.php/14908/mod_label/intro/0%20Guide%20Strategie%20Gale.pdf (lien ouvert)",
+   "reason": "Consigne douteuse : critère végétation absent des conditions, contredit T04/T07/T15."
+  },
+  {
+   "id": "T25",
+   "titre": "Menace d'encerclement : repli immédiat",
+   "statut": "interprete",
+   "source": "Protection de la forêt contre l'incendie - Chef de groupe FDF 3, version 06.1, ECASC Valabre, année non vérifiée, https://enasis.fr/pluginfile.php/14908/mod_label/intro/0%20Guide%20Strategie%20Gale.pdf (lien ouvert)",
+   "reason": "Consigne douteuse et potentiellement dangereuse (« abritez-vous derrière l'engin » ambigu)."
+  }
+ ]
+}
