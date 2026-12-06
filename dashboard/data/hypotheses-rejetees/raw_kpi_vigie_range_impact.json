@@ -1,0 +1,45 @@
+{
+ "groups": [
+  {
+   "categorie": "bon_et_mauvais_temps",
+   "n_fires": 1632,
+   "mean_surface_ha": 5.333,
+   "median_surface_ha": 0.05,
+   "mean_dist_to_caserne_km": 5.1
+  },
+  {
+   "categorie": "bon_temps_seulement",
+   "n_fires": 938,
+   "mean_surface_ha": 2.94,
+   "median_surface_ha": 0.02,
+   "mean_dist_to_caserne_km": 5.404
+  },
+  {
+   "categorie": "hors_portee",
+   "n_fires": 10004,
+   "mean_surface_ha": 3.592,
+   "median_surface_ha": 0.04,
+   "mean_dist_to_caserne_km": 4.122
+  }
+ ],
+ "bootstrap_within_vs_outside": {
+  "mean_diff_ha": 1.741,
+  "ci95": [
+   -2.876,
+   8.034
+  ],
+  "significant": false
+ },
+ "sample_size_warning": {
+  "warning": false,
+  "text": "1632 real fires fall within the single tower's 13.4km poor-visibility radius (out of 12574 deduplicated fires total). The 3 largest fires in the within-range group alone ([3221, 2655, 1201] ha) account for 81.3% of all burned hectares in that group."
+ },
+ "confound_check": {
+  "mean_dist_to_caserne_km_within_13_4": 5.1,
+  "mean_dist_to_caserne_km_mid_13_4_to_20_6": 5.404,
+  "mean_dist_to_caserne_km_outside_20_6": 4.122,
+  "confound_present": false
+ },
+ "verdict": "NOT dashboard-worthy as evidence for 'better visual coverage reduces burned area': with exactly ONE real tower position, 'within range' vs 'out of range' is 'near this one spot' vs 'everywhere else'; the bootstrap CI of the mean difference decides significance and medians are compared to check outlier dominance. See docs/methodologie/04-hypotheses-rejetees-et-limites.md.",
+ "methodology_note": "Single real tower position (lat=41.63917, lon=8.960428) from world.json 'towers'. Visual range thresholds (13.4km poor / 20.6km good conditions) from Rego & Catry 2006 as cited in resultats-ahmed-mokni/detection.json. Fires: deduplicated by ID_DDT2A from L_DFCI_DEPART_FEUX_1990-2024_P_02A.shp (Lambert-93 EPSG:2154, reprojected to lon/lat with pyproj, consistent with sim/firesim/calibrate.py load_fires()). Distances are haversine, km. Caserne-distance proxy uses the 31 real station positions in world.json 'stations', nearest-of-31 haversine km."
+}

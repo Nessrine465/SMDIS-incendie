@@ -1,0 +1,83 @@
+{
+ "metadata": {
+  "n_raw_records": 13191,
+  "n_unique_fires": 12574,
+  "n_duplicate_ids_collapsed": 617,
+  "n_distinct_active_fire_days": 5051,
+  "n_fires_with_valid_surface": 12574,
+  "n_fires_missing_surface": 0
+ },
+ "buckets": [
+  {
+   "categorie": "1 fire",
+   "n_fires": 2224,
+   "mean_surface_ha": 0.4872,
+   "median_surface_ha": 0.02,
+   "total_surface_ha": 1083.51
+  },
+  {
+   "categorie": "2 fires",
+   "n_fires": 2256,
+   "mean_surface_ha": 0.9538,
+   "median_surface_ha": 0.02,
+   "total_surface_ha": 2151.79
+  },
+  {
+   "categorie": "3 fires",
+   "n_fires": 1983,
+   "mean_surface_ha": 1.1002,
+   "median_surface_ha": 0.03,
+   "total_surface_ha": 2181.79
+  },
+  {
+   "categorie": "4+ fires",
+   "n_fires": 6111,
+   "mean_surface_ha": 6.8696,
+   "median_surface_ha": 0.1,
+   "total_surface_ha": 41980.42
+  }
+ ],
+ "bootstrap_1_vs_4plus": {
+  "mean_diff_ha": 6.3825,
+  "ci95": [
+   3.7995,
+   9.5552
+  ],
+  "significant": true
+ },
+ "bootstrap_1_vs_2plus": {
+  "mean_diff_ha": 3.9876,
+  "ci95": [
+   2.3334,
+   5.9217
+  ],
+  "significant": true
+ },
+ "confound_check": {
+  "method": "Compared MOIS_FEU (month) distribution across simultaneity buckets, since no historical daily weather data (wind/temp/drought) could be joined to fire dates before 2024 — local weather archives (s06_mdf_archives) only go back to 2024, while fire records span 1990-2024, so a rigorous weather join was not attempted to avoid introducing join errors on 95%+ of the data.",
+  "month_distribution_by_bucket": {
+   "1 fire": {
+    "mean_month": 6.16,
+    "pct_jun_sep": 43.9,
+    "n": 2224
+   },
+   "2 fires": {
+    "mean_month": 6.53,
+    "pct_jun_sep": 57.1,
+    "n": 2256
+   },
+   "3 fires": {
+    "mean_month": 6.77,
+    "pct_jun_sep": 64.0,
+    "n": 1983
+   },
+   "4+ fires": {
+    "mean_month": 7.06,
+    "pct_jun_sep": 82.2,
+    "n": 6111
+   }
+  },
+  "finding": "Fires on single-fire days occur in Jun-Sep 43.9% of the time vs 82.2% for 4+-fire days."
+ },
+ "verdict": "Real, significant, monotonic descriptive pattern, but heavily confounded by season (multi-fire days are overwhelmingly Jun-Sep): not presented as evidence that resource competition between simultaneous fires causes bigger burns. See docs/methodologie/04-hypotheses-rejetees-et-limites.md."
+}

@@ -1,0 +1,149 @@
+{
+ "simultaneous_fires": {
+  "source_file": "project-fire-force/data/raw/fire/ddtm2a-feux-1973-2025/c6bea028-59d1-4f05-b385-d0895dc35cc0/L_DFCI_DEPART_FEUX_1990-2024_P_02A.shp",
+  "raw_record_count": 13191,
+  "unique_fire_count_after_cleaning": 12574,
+  "duplicate_records_removed": 617,
+  "dedup_method": "shared cleaning (sim/firesim/fires_clean.py, docs/issues/fires-cleaning-plan.md): one fire per (ID_DDT2A, COMMUNE, HEURE_FEU); survivor by SOURCE rank, then known cause, then SURFACE > 0, then file order. 172 ID_DDT2A values appear on 2 to 162 raw rows each (816 rows); rows sharing an ID but not the commune or hour stay distinct fires. Fire day = cleaned DATE_FEU.",
+  "distinct_active_fire_days": 5051,
+  "pct_days_with_2_or_more_simultaneous_fires": 55.97,
+  "pct_days_with_3_or_more_simultaneous_fires": 33.64,
+  "peak_day_date": "1992-08-29",
+  "peak_day_fire_count": 31,
+  "histogram": [
+   {
+    "n_fires": 1,
+    "n_days": 2224
+   },
+   {
+    "n_fires": 2,
+    "n_days": 1128
+   },
+   {
+    "n_fires": 3,
+    "n_days": 661
+   },
+   {
+    "n_fires": 4,
+    "n_days": 374
+   },
+   {
+    "n_fires": 5,
+    "n_days": 215
+   },
+   {
+    "n_fires": 6,
+    "n_days": 156
+   },
+   {
+    "n_fires": 7,
+    "n_days": 105
+   },
+   {
+    "n_fires": 8,
+    "n_days": 60
+   },
+   {
+    "n_fires": 9,
+    "n_days": 47
+   },
+   {
+    "n_fires": 10,
+    "n_days": 31
+   },
+   {
+    "n_fires": 11,
+    "n_days": 17
+   },
+   {
+    "n_fires": 12,
+    "n_days": 13
+   },
+   {
+    "n_fires": 13,
+    "n_days": 4
+   },
+   {
+    "n_fires": 14,
+    "n_days": 8
+   },
+   {
+    "n_fires": 15,
+    "n_days": 1
+   },
+   {
+    "n_fires": 16,
+    "n_days": 2
+   },
+   {
+    "n_fires": 17,
+    "n_days": 2
+   },
+   {
+    "n_fires": 18,
+    "n_days": 1
+   },
+   {
+    "n_fires": 19,
+    "n_days": 1
+   },
+   {
+    "n_fires": 31,
+    "n_days": 1
+   }
+  ]
+ },
+ "detection_coverage": {
+  "methods": [
+   {
+    "method": "vigie",
+    "nom": "Tours de guet et vigies (guetteurs humains)",
+    "portee_km": 20.6,
+    "delai_detection_min": null,
+    "both_known": false
+   },
+   {
+    "method": "patrouille",
+    "nom": "Patrouille terrestre (forestiers-sapeurs, ONF, CCFF)",
+    "portee_km": null,
+    "delai_detection_min": null,
+    "both_known": false
+   },
+   {
+    "method": "drone",
+    "nom": "Drones (caméra visible et thermique)",
+    "portee_km": null,
+    "delai_detection_min": null,
+    "both_known": false
+   },
+   {
+    "method": "camera",
+    "nom": "Caméras de détection automatique de fumée (IA)",
+    "portee_km": 11,
+    "delai_detection_min": 3,
+    "both_known": true
+   },
+   {
+    "method": "public",
+    "nom": "Alerte du public (appels au 18 / 112)",
+    "portee_km": null,
+    "delai_detection_min": null,
+    "both_known": false
+   },
+   {
+    "method": "satellite",
+    "nom": "Détection par satellite (MODIS / VIIRS via FIRMS, EFFIS)",
+    "portee_km": null,
+    "delai_detection_min": null,
+    "both_known": false
+   }
+  ],
+  "n_methods_total": 6,
+  "n_methods_with_both_portee_and_delai_known": 1,
+  "n_methods_with_at_least_one_null": 5
+ },
+ "multi_fire_model_gap": {
+  "models_multi_fire": false,
+  "evidence": "sim/firesim/env.py:150-154 (reset()): ignition is drawn as a single cell -- 'r, c = burnable[rng.integers(len(burnable))]' then 'self.ign = (int(r), int(c))' (a single (row,col) tuple, not a list). env.py:165-172: the K nearest stations are computed from ETA to this one ignition's road node ('self.node = w.nearest_node(*self.ign)'); env.py:184-194 (_obs()): the observation encodes exactly one ignition location/fuel/height and one travel-time per station -- observation_space shape is fixed at (11 + 3*K,) with no slot for a second incident. baselines.py: every non-random policy (no_dispatch, nearest, send_all, heuristic) calls _fill(env, n) exactly once at env.t==0 to allocate CCF from the K stations to THIS single env/ignition; there is no code path in env.py or baselines.py that holds state for, or dispatches across, more than one simultaneous active fire."
+ }
+}

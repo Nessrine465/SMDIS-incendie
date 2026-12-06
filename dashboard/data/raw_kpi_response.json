@@ -1,0 +1,221 @@
+{
+ "source_files": {
+  "world_json": "web/public/data/world.json",
+  "coverage_module": "sim/firesim/coverage.py (CellLinker, station_node_times, build_graph, burnable_mask reused as-is)",
+  "fire_points": "project-fire-force/data/raw/fire/ddtm2a-feux-1973-2025/c6bea028-59d1-4f05-b385-d0895dc35cc0/L_DFCI_DEPART_FEUX_1990-2024_P_02A.shp",
+  "coverage_report_reference": "sim/coverage_report.json",
+  "calibration_reference": "sim/calibration_result.json"
+ },
+ "baseline_kpi_a": {
+  "description": "Share of burnable territory more than 20 minutes travel time from nearest of the 31 casernes, 2026 network.",
+  "n_stations": 31,
+  "recomputed_coverage_pct_by_threshold_min": {
+   "10": 16.68,
+   "20": 51.06,
+   "30": 75.73,
+   "45": 90.86
+  },
+  "pct_territory_over_20min_recomputed": 48.94,
+  "pct_territory_over_20min_original_report": 48.94,
+  "match": true,
+  "note": "Independently rebuilt the travel-time raster from world.json using coverage.py's own build_graph/CellLinker/station_node_times with the same stations and speed assumptions as coverage_report.json. Recomputed figure reproduces the project's own 48.94% exactly."
+ },
+ "travel_time_histogram": {
+  "description": "Full territory (burnable cells only) binned by travel time to nearest caserne, 5-minute buckets. Percent of territory area in each bucket.",
+  "unit": "pct_of_territory is percent of burnable-cell count (proxy for area, since cells are equal-area)",
+  "bucket_width_min": 5,
+  "max_observed_min": 126.79,
+  "sum_pct_check": 100.0,
+  "pct_over_20min_from_buckets_check": 48.94,
+  "buckets": [
+   {
+    "bucket_min": 0,
+    "bucket_max": 5,
+    "pct_of_territory": 3.3982
+   },
+   {
+    "bucket_min": 5,
+    "bucket_max": 10,
+    "pct_of_territory": 13.2858
+   },
+   {
+    "bucket_min": 10,
+    "bucket_max": 15,
+    "pct_of_territory": 17.4295
+   },
+   {
+    "bucket_min": 15,
+    "bucket_max": 20,
+    "pct_of_territory": 16.9492
+   },
+   {
+    "bucket_min": 20,
+    "bucket_max": 25,
+    "pct_of_territory": 14.5265
+   },
+   {
+    "bucket_min": 25,
+    "bucket_max": 30,
+    "pct_of_territory": 10.1379
+   },
+   {
+    "bucket_min": 30,
+    "bucket_max": 35,
+    "pct_of_territory": 7.0542
+   },
+   {
+    "bucket_min": 35,
+    "bucket_max": 40,
+    "pct_of_territory": 4.84
+   },
+   {
+    "bucket_min": 40,
+    "bucket_max": 45,
+    "pct_of_territory": 3.2399
+   },
+   {
+    "bucket_min": 45,
+    "bucket_max": 50,
+    "pct_of_territory": 2.258
+   },
+   {
+    "bucket_min": 50,
+    "bucket_max": 55,
+    "pct_of_territory": 1.5681
+   },
+   {
+    "bucket_min": 55,
+    "bucket_max": 60,
+    "pct_of_territory": 1.2728
+   },
+   {
+    "bucket_min": 60,
+    "bucket_max": 65,
+    "pct_of_territory": 1.0236
+   },
+   {
+    "bucket_min": 65,
+    "bucket_max": 70,
+    "pct_of_territory": 0.7701
+   },
+   {
+    "bucket_min": 70,
+    "bucket_max": 75,
+    "pct_of_territory": 0.5787
+   },
+   {
+    "bucket_min": 75,
+    "bucket_max": 80,
+    "pct_of_territory": 0.4535
+   },
+   {
+    "bucket_min": 80,
+    "bucket_max": 85,
+    "pct_of_territory": 0.3487
+   },
+   {
+    "bucket_min": 85,
+    "bucket_max": 90,
+    "pct_of_territory": 0.2621
+   },
+   {
+    "bucket_min": 90,
+    "bucket_max": 95,
+    "pct_of_territory": 0.1754
+   },
+   {
+    "bucket_min": 95,
+    "bucket_max": 100,
+    "pct_of_territory": 0.1444
+   },
+   {
+    "bucket_min": 100,
+    "bucket_max": 105,
+    "pct_of_territory": 0.1177
+   },
+   {
+    "bucket_min": 105,
+    "bucket_max": 110,
+    "pct_of_territory": 0.0824
+   },
+   {
+    "bucket_min": 110,
+    "bucket_max": 115,
+    "pct_of_territory": 0.0503
+   },
+   {
+    "bucket_min": 115,
+    "bucket_max": 120,
+    "pct_of_territory": 0.0235
+   },
+   {
+    "bucket_min": 120,
+    "bucket_max": 125,
+    "pct_of_territory": 0.0086
+   },
+   {
+    "bucket_min": 125,
+    "bucket_max": 130,
+    "pct_of_territory": 0.0011
+   }
+  ]
+ },
+ "overlay_real_fires_vs_travel_time": {
+  "description": "445-fire overlay from the prior pass could not be reproduced exactly because the exact filter used to go from the 12574 cleaned 1990-2024 ignition points down to 445 fires was not specified; several plausible 'real fire' filters were tried instead and all converge on the same qualitative result and a similar magnitude.",
+  "cleaned_point_total": 12574,
+  "variants_tested": [
+   {
+    "filter": "all records, no filter",
+    "matched_fires": 9586,
+    "pct_over_20min": 14.77
+   },
+   {
+    "filter": "TYPE_FEU == 'FF' (foret only)",
+    "matched_fires": 8622,
+    "pct_over_20min": 15.19
+   },
+   {
+    "filter": "SURFACE >= 1 ha",
+    "matched_fires": 1377,
+    "pct_over_20min": 21.86
+   },
+   {
+    "filter": "TYPE_FEU == 'FF' and SURFACE >= 1 ha",
+    "matched_fires": 1374,
+    "pct_over_20min": 21.91
+   },
+   {
+    "filter": "SURFACE >= 4 ha",
+    "matched_fires": 477,
+    "pct_over_20min": 20.55
+   },
+   {
+    "filter": "SURFACE >= 4.5 ha",
+    "matched_fires": 407,
+    "pct_over_20min": 21.13
+   },
+   {
+    "filter": "SURFACE >= 5 ha",
+    "matched_fires": 397,
+    "pct_over_20min": 21.16
+   },
+   {
+    "filter": "TYPE_FEU == 'FF' and SURFACE >= 5 ha",
+    "matched_fires": 397,
+    "pct_over_20min": 21.16
+   }
+  ],
+  "closest_to_prior_pass_n445": {
+   "filter": "SURFACE >= 4 ha",
+   "matched_fires": 477,
+   "pct_over_20min": 20.55
+  },
+  "conclusion": "For every filter tested, the share of real fires occurring in the >20-min zone is 14.8-21.9% versus 48.94% of land area being in that zone.",
+  "caveat": "This gap may partly reflect under-reporting/under-detection of fires in remote, hard-to-access areas (which overlap the >20-min zone) rather than purely lower ignition risk there. Could not be ruled in or out with this data alone."
+ },
+ "calibration_result_timing_fields": {
+  "file": "sim/calibration_result.json",
+  "finding": "No detection-to-dispatch or response-time field exists in this file; it is a fire-SPREAD calibration result. Field names scanned: 57; timing-like names found: none.",
+  "none_exist": true
+ }
+}
