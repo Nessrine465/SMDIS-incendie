@@ -1,0 +1,667 @@
+{
+ "burnable_km2": 3739.6,
+ "n_stations": 31,
+ "kmh": {
+  "route": 55.0,
+  "secondaire": 44.0,
+  "piste": 20.0
+ },
+ "kmh_offroad": 5.0,
+ "coverage_pct": {
+  "10": 16.68,
+  "20": 51.06,
+  "30": 75.73,
+  "45": 90.86
+ },
+ "unreachable_pct": 0.0,
+ "median_min": 19.7,
+ "worst_clusters_gt45": [
+  {
+   "area_km2": 76.5,
+   "cells": 1913,
+   "lon": 9.3422,
+   "lat": 41.8088,
+   "mean_min": 69.7,
+   "max_min": 119.4,
+   "unreachable": false
+  },
+  {
+   "area_km2": 69.6,
+   "cells": 1741,
+   "lon": 8.983,
+   "lat": 42.1952,
+   "mean_min": 60.4,
+   "max_min": 99.7,
+   "unreachable": false
+  },
+  {
+   "area_km2": 53.8,
+   "cells": 1345,
+   "lon": 9.208,
+   "lat": 41.8794,
+   "mean_min": 64.8,
+   "max_min": 110.4,
+   "unreachable": false
+  },
+  {
+   "area_km2": 22.8,
+   "cells": 570,
+   "lon": 8.8032,
+   "lat": 42.3126,
+   "mean_min": 56.5,
+   "max_min": 77.9,
+   "unreachable": false
+  },
+  {
+   "area_km2": 20.8,
+   "cells": 519,
+   "lon": 9.1214,
+   "lat": 42.0402,
+   "mean_min": 55.5,
+   "max_min": 77.9,
+   "unreachable": false
+  },
+  {
+   "area_km2": 20.2,
+   "cells": 505,
+   "lon": 8.5913,
+   "lat": 42.3597,
+   "mean_min": 79.0,
+   "max_min": 122.2,
+   "unreachable": false
+  },
+  {
+   "area_km2": 18.6,
+   "cells": 465,
+   "lon": 8.7118,
+   "lat": 42.1952,
+   "mean_min": 54.0,
+   "max_min": 78.1,
+   "unreachable": false
+  },
+  {
+   "area_km2": 15.8,
+   "cells": 394,
+   "lon": 9.0912,
+   "lat": 41.5808,
+   "mean_min": 53.9,
+   "max_min": 70.1,
+   "unreachable": false
+  },
+  {
+   "area_km2": 12.9,
+   "cells": 323,
+   "lon": 8.8043,
+   "lat": 41.5816,
+   "mean_min": 55.9,
+   "max_min": 79.0,
+   "unreachable": false
+  },
+  {
+   "area_km2": 7.3,
+   "cells": 182,
+   "lon": 8.9754,
+   "lat": 42.0082,
+   "mean_min": 53.8,
+   "max_min": 65.7,
+   "unreachable": false
+  }
+ ],
+ "sole_provider_20": [
+  {
+   "id": "S11",
+   "name": "Centre d'incendie et de secours de Pianottoli-Caldarello",
+   "sole_km2": 75.5,
+   "sole_pct": 2.02
+  },
+  {
+   "id": "S21",
+   "name": "Centre d'incendie et de secours de Bonifacio",
+   "sole_km2": 73.0,
+   "sole_pct": 1.95
+  },
+  {
+   "id": "S2",
+   "name": "Base forestière d'Azzana",
+   "sole_km2": 62.4,
+   "sole_pct": 1.67
+  },
+  {
+   "id": "S31",
+   "name": "Centre d'incendie et de secours de Bastelica",
+   "sole_km2": 50.2,
+   "sole_pct": 1.34
+  },
+  {
+   "id": "S14",
+   "name": "Centre d'incendie et de secours de Pila Canale",
+   "sole_km2": 49.6,
+   "sole_pct": 1.33
+  },
+  {
+   "id": "S17",
+   "name": "Base forestière de Sainte-Marie Sicché",
+   "sole_km2": 48.2,
+   "sole_pct": 1.29
+  },
+  {
+   "id": "S13",
+   "name": "Base forestière de Zonza",
+   "sole_km2": 46.0,
+   "sole_pct": 1.23
+  },
+  {
+   "id": "S28",
+   "name": "Centre d'incendie et de secours de Casaglione",
+   "sole_km2": 40.8,
+   "sole_pct": 1.09
+  }
+ ],
+ "sole_provider_30": [
+  {
+   "id": "S2",
+   "name": "Base forestière d'Azzana",
+   "sole_km2": 60.6,
+   "sole_pct": 1.62
+  },
+  {
+   "id": "S21",
+   "name": "Centre d'incendie et de secours de Bonifacio",
+   "sole_km2": 55.2,
+   "sole_pct": 1.48
+  },
+  {
+   "id": "S11",
+   "name": "Centre d'incendie et de secours de Pianottoli-Caldarello",
+   "sole_km2": 52.8,
+   "sole_pct": 1.41
+  },
+  {
+   "id": "S31",
+   "name": "Centre d'incendie et de secours de Bastelica",
+   "sole_km2": 43.2,
+   "sole_pct": 1.16
+  },
+  {
+   "id": "S3",
+   "name": "Base forestière d'Ota",
+   "sole_km2": 42.7,
+   "sole_pct": 1.14
+  },
+  {
+   "id": "S13",
+   "name": "Base forestière de Zonza",
+   "sole_km2": 39.6,
+   "sole_pct": 1.06
+  },
+  {
+   "id": "S30",
+   "name": "Centre d'incendie et de secours de Piana",
+   "sole_km2": 34.2,
+   "sole_pct": 0.91
+  },
+  {
+   "id": "S14",
+   "name": "Centre d'incendie et de secours de Pila Canale",
+   "sole_km2": 32.8,
+   "sole_pct": 0.88
+  }
+ ],
+ "optimization": {
+  "T_min": 20,
+  "n_candidates": 2178,
+  "sample_cells": 23367,
+  "runs": [
+   {
+    "k": 5,
+    "objective": "risque",
+    "greedy": {
+     "area_pct": 57.74,
+     "risk_pct": 53.83
+    },
+    "mip": {
+     "area_pct": 57.74,
+     "risk_pct": 53.83
+    },
+    "mip_status": "OPTIMAL",
+    "mip_bound_gain_pct": 7.63,
+    "positions": [
+     {
+      "lon": 8.8165,
+      "lat": 41.79393,
+      "node": 3552
+     },
+     {
+      "lon": 9.15383,
+      "lat": 41.83337,
+      "node": 3946
+     },
+     {
+      "lon": 8.97569,
+      "lat": 41.54856,
+      "node": 21411
+     },
+     {
+      "lon": 8.72996,
+      "lat": 42.02156,
+      "node": 21953
+     },
+     {
+      "lon": 9.09023,
+      "lat": 41.77323,
+      "node": 31012
+     }
+    ]
+   },
+   {
+    "k": 5,
+    "objective": "surface",
+    "greedy": {
+     "area_pct": 58.28,
+     "risk_pct": 52.96
+    },
+    "mip": {
+     "area_pct": 58.28,
+     "risk_pct": 52.96
+    },
+    "mip_status": "OPTIMAL",
+    "mip_bound_gain_pct": 7.13,
+    "positions": [
+     {
+      "lon": 8.8165,
+      "lat": 41.79393,
+      "node": 3552
+     },
+     {
+      "lon": 9.14307,
+      "lat": 41.6637,
+      "node": 5352
+     },
+     {
+      "lon": 9.10312,
+      "lat": 41.81701,
+      "node": 6780
+     },
+     {
+      "lon": 8.60075,
+      "lat": 42.1591,
+      "node": 8799
+     },
+     {
+      "lon": 8.97569,
+      "lat": 41.54856,
+      "node": 21411
+     }
+    ]
+   },
+   {
+    "k": 10,
+    "objective": "risque",
+    "greedy": {
+     "area_pct": 62.0,
+     "risk_pct": 58.07
+    },
+    "mip": {
+     "area_pct": 62.0,
+     "risk_pct": 58.07
+    },
+    "mip_status": "OPTIMAL",
+    "mip_bound_gain_pct": 11.87,
+    "positions": [
+     {
+      "lon": 8.8165,
+      "lat": 41.79393,
+      "node": 3552
+     },
+     {
+      "lon": 9.15383,
+      "lat": 41.83337,
+      "node": 3946
+     },
+     {
+      "lon": 9.14307,
+      "lat": 41.6637,
+      "node": 5352
+     },
+     {
+      "lon": 9.21263,
+      "lat": 41.6975,
+      "node": 5499
+     },
+     {
+      "lon": 8.91867,
+      "lat": 41.57617,
+      "node": 7466
+     },
+     {
+      "lon": 8.60075,
+      "lat": 42.1591,
+      "node": 8799
+     },
+     {
+      "lon": 9.00367,
+      "lat": 41.73028,
+      "node": 17737
+     },
+     {
+      "lon": 8.97569,
+      "lat": 41.54856,
+      "node": 21411
+     },
+     {
+      "lon": 8.72996,
+      "lat": 42.02156,
+      "node": 21953
+     },
+     {
+      "lon": 9.09023,
+      "lat": 41.77323,
+      "node": 31012
+     }
+    ]
+   },
+   {
+    "k": 10,
+    "objective": "surface",
+    "greedy": {
+     "area_pct": 62.28,
+     "risk_pct": 56.99
+    },
+    "mip": {
+     "area_pct": 62.28,
+     "risk_pct": 56.99
+    },
+    "mip_status": "OPTIMAL",
+    "mip_bound_gain_pct": 11.1,
+    "positions": [
+     {
+      "lon": 8.78589,
+      "lat": 42.05221,
+      "node": 1038
+     },
+     {
+      "lon": 8.63552,
+      "lat": 42.32803,
+      "node": 1871
+     },
+     {
+      "lon": 8.8165,
+      "lat": 41.79393,
+      "node": 3552
+     },
+     {
+      "lon": 9.14307,
+      "lat": 41.6637,
+      "node": 5352
+     },
+     {
+      "lon": 9.21263,
+      "lat": 41.6975,
+      "node": 5499
+     },
+     {
+      "lon": 9.10312,
+      "lat": 41.81701,
+      "node": 6780
+     },
+     {
+      "lon": 8.91867,
+      "lat": 41.57617,
+      "node": 7466
+     },
+     {
+      "lon": 8.60075,
+      "lat": 42.1591,
+      "node": 8799
+     },
+     {
+      "lon": 9.00367,
+      "lat": 41.73028,
+      "node": 17737
+     },
+     {
+      "lon": 8.97569,
+      "lat": 41.54856,
+      "node": 21411
+     }
+    ]
+   },
+   {
+    "k": 20,
+    "objective": "risque",
+    "greedy": {
+     "area_pct": 67.39,
+     "risk_pct": 63.96
+    },
+    "mip": {
+     "area_pct": 67.42,
+     "risk_pct": 63.98
+    },
+    "mip_status": "OPTIMAL",
+    "mip_bound_gain_pct": 17.79,
+    "positions": [
+     {
+      "lon": 8.84523,
+      "lat": 41.58508,
+      "node": 24
+     },
+     {
+      "lon": 8.63552,
+      "lat": 42.32803,
+      "node": 1871
+     },
+     {
+      "lon": 8.8165,
+      "lat": 41.79393,
+      "node": 3552
+     },
+     {
+      "lon": 9.15383,
+      "lat": 41.83337,
+      "node": 3946
+     },
+     {
+      "lon": 8.96187,
+      "lat": 41.99652,
+      "node": 4008
+     },
+     {
+      "lon": 9.14307,
+      "lat": 41.6637,
+      "node": 5352
+     },
+     {
+      "lon": 9.21263,
+      "lat": 41.6975,
+      "node": 5499
+     },
+     {
+      "lon": 8.9183,
+      "lat": 42.17259,
+      "node": 7304
+     },
+     {
+      "lon": 8.91867,
+      "lat": 41.57617,
+      "node": 7466
+     },
+     {
+      "lon": 8.60075,
+      "lat": 42.1591,
+      "node": 8799
+     },
+     {
+      "lon": 9.07504,
+      "lat": 42.0476,
+      "node": 11062
+     },
+     {
+      "lon": 9.17995,
+      "lat": 41.89242,
+      "node": 14461
+     },
+     {
+      "lon": 9.07713,
+      "lat": 41.77146,
+      "node": 16137
+     },
+     {
+      "lon": 9.00367,
+      "lat": 41.73028,
+      "node": 17737
+     },
+     {
+      "lon": 9.09263,
+      "lat": 41.83543,
+      "node": 18623
+     },
+     {
+      "lon": 9.20141,
+      "lat": 41.81796,
+      "node": 20763
+     },
+     {
+      "lon": 8.97569,
+      "lat": 41.54856,
+      "node": 21411
+     },
+     {
+      "lon": 8.72996,
+      "lat": 42.02156,
+      "node": 21953
+     },
+     {
+      "lon": 9.25298,
+      "lat": 41.81645,
+      "node": 26129
+     },
+     {
+      "lon": 9.2207,
+      "lat": 41.46404,
+      "node": 27254
+     }
+    ]
+   },
+   {
+    "k": 20,
+    "objective": "surface",
+    "greedy": {
+     "area_pct": 67.94,
+     "risk_pct": 62.92
+    },
+    "mip": {
+     "area_pct": 68.25,
+     "risk_pct": 63.18
+    },
+    "mip_status": "OPTIMAL",
+    "mip_bound_gain_pct": 17.02,
+    "positions": [
+     {
+      "lon": 8.84523,
+      "lat": 41.58508,
+      "node": 24
+     },
+     {
+      "lon": 8.78589,
+      "lat": 42.05221,
+      "node": 1038
+     },
+     {
+      "lon": 9.07678,
+      "lat": 41.61964,
+      "node": 1646
+     },
+     {
+      "lon": 8.63552,
+      "lat": 42.32803,
+      "node": 1871
+     },
+     {
+      "lon": 8.78548,
+      "lat": 41.78217,
+      "node": 3536
+     },
+     {
+      "lon": 9.15383,
+      "lat": 41.83337,
+      "node": 3946
+     },
+     {
+      "lon": 9.14307,
+      "lat": 41.6637,
+      "node": 5352
+     },
+     {
+      "lon": 9.21263,
+      "lat": 41.6975,
+      "node": 5499
+     },
+     {
+      "lon": 9.09079,
+      "lat": 41.75379,
+      "node": 7134
+     },
+     {
+      "lon": 8.9183,
+      "lat": 42.17259,
+      "node": 7304
+     },
+     {
+      "lon": 8.90256,
+      "lat": 41.55646,
+      "node": 7473
+     },
+     {
+      "lon": 8.60075,
+      "lat": 42.1591,
+      "node": 8799
+     },
+     {
+      "lon": 8.84275,
+      "lat": 41.63226,
+      "node": 14343
+     },
+     {
+      "lon": 9.00367,
+      "lat": 41.73028,
+      "node": 17737
+     },
+     {
+      "lon": 9.09263,
+      "lat": 41.83543,
+      "node": 18623
+     },
+     {
+      "lon": 8.97569,
+      "lat": 41.54856,
+      "node": 21411
+     },
+     {
+      "lon": 8.84372,
+      "lat": 41.90195,
+      "node": 24152
+     },
+     {
+      "lon": 9.25298,
+      "lat": 41.81645,
+      "node": 26129
+     },
+     {
+      "lon": 8.83725,
+      "lat": 41.70121,
+      "node": 26543
+     },
+     {
+      "lon": 9.2207,
+      "lat": 41.46404,
+      "node": 27254
+     }
+    ]
+   }
+  ],
+  "baseline": {
+   "area_pct": 51.07,
+   "risk_pct": 46.21
+  }
+ }
+}
