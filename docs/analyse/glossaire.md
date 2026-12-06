@@ -52,3 +52,11 @@
 | Survie (règle de survivance) | Règle qui dit quelle valeur garder quand deux sources diffèrent |
 | Couches raw, staging, intermediate, marts | Données brutes, typées et renommées, consolidées, puis tables finales |
 | Modèles M1 à M7 | M1 indice proxy, M2 risque quotidien, M3 analyse du seuil, M4 où concentrer les moyens ; M5 à M7 optionnels (propagation, dispatch, satellite) |
+
+## Outils et pipeline
+| Terme | Définition |
+|---|---|
+| Pipeline | Chaîne de traitements qui transforme les données brutes en données prêtes à l'emploi |
+| Stack | Ensemble des outils et langages utilisés par le projet |
+| Dashboard | Tableau de bord qui affiche les indicateurs |
+| KPI | Indicateur clé de performance |

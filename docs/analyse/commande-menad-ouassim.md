@@ -2,7 +2,7 @@
 
 Le SDIS 2A prépare la saison feux 2027 et on nous demande deux choses : savoir où mettre les moyens contre les départs de feu, et savoir à partir de quel niveau de la Météo des forêts on lance le dispositif renforcé.
 
-Le seuil actuel ne convient pas : des fois l'indice est haut et il n'y a pas de feu, et des fois des feux partent alors que l'indice est au plus bas. Le budget ne permet pas de renforcer partout tout l'été.
+Le seuil actuel ne convient pas : parfois l'indice est haut et il n'y a pas de feu, et parfois des feux partent alors que l'indice est au plus bas. Le budget ne permet pas de renforcer partout tout l'été.
 
 ## 1. Questions
 
@@ -42,7 +42,7 @@ Dans la suite, « fausse alerte » veut dire jour d'indice élevé sans feu, et 
 
 Pour savoir où mettre les moyens :
 - chaque départ de feu avec sa commune (ou ses coordonnées), sa date, son heure, sa cause et sa surface ;
-- des infos sur le territoire : végétation, relief, population, routes.
+- des informations sur le territoire : végétation, relief, population, routes.
 
 Pour fixer le seuil :
 - l'indice de chaque jour et de chaque zone sur plusieurs années ;

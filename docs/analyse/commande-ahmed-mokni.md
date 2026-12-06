@@ -46,7 +46,7 @@ Définitions de travail, à confirmer avec le SDIS et les sources officielles (c
 - Un comparatif de scénarios de renforcement chiffrés (jours déclenchés, moyens, coût).
 - Un positionnement de la Corse-du-Sud par rapport à la Haute-Corse et au national.
 
-**Besoins data**
+**Besoins données**
 - Rapprocher feux, niveau de l'indice et activations sur un même grain (département-jour) sans multiplier les lignes quand un jour compte plusieurs feux.
 - Utiliser pour chaque jour le niveau réellement connu au moment de la décision (dernière émission avant déclenchement), pas une valeur révisée a posteriori.
 - Garder aussi les jours sans feu : sans eux, aucun taux n'est calculable.
