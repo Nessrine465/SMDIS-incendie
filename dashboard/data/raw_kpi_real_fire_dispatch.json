@@ -1,0 +1,449 @@
+{
+ "n_real_fires_used": 69,
+ "n_excluded_no_wind": 0,
+ "n_total_real_fires_50_5000ha": 69,
+ "method_notes": "Feux reels (DDTM 2A, 1990-2024, 50-5000 ha) via firesim.calibrate.load_fires sur la grille de web/public/data/world.json (meme grille que FireDispatchEnv(world=REAL_WORLD) -- verifie que calibrate.WORLD pointe exactement vers ce fichier, donc les ign_cell sont deja sur la bonne grille, aucune reprojection lon/lat necessaire). Vent reel par feu (station la plus proche a la date du feu, load_station_weather + attach_weather) : 69/69 feux ont un vent de station reel et sont retenus ici ; 0 sans vent sont EXCLUS (pas de valeur par defaut substituee, pour garder la preuve propre). Humidite : aucune mesure historique n'existe dans ce projet pour aucun feu (calibrate.draw_scenarios tire aussi U(0.05, 0.12) pendant la calibration elle-meme -- hypothese de modelisation deja acceptee partout dans ce projet, pas une nouvelle lacune introduite ici) : tirage U(0.05, 0.12) par feu, graine fixe (reproductible), puis multiplie par moist_scale calibre. Appariement : chaque feu reel est joue UNE fois par politique, avec la MEME graine pour les deux politiques (ignition, vent, humidite, generateur de suppression identiques) -- paire strictement controlee, la seule difference etant la decision de dispatch. Pas d'ensemble/moyenne multi-graines par feu : avec seulement 1 vent reel mesure par feu, une moyenne sur un ensemble de vents simules aurait noye le signal reel dans du bruit simule ; la variance est plutot absorbee par le bootstrap sur les feux (5000 tirages, paire = un feu). Parametres de propagation : ros_scales par classe de combustible, k_wind et k_slope sont ceux de calibration_result.json's proposed_params (calibres sur ces memes 69 feux). Limite technique verifiee empiriquement : SpreadConfig.k_wind/.k_slope sont des defauts de dataclass figes a l'import, donc muter le module spread ou la classe apres coup ne change RIEN aux instances creees sans argument explicite -- k_wind/k_slope calibres sont donc poses directement sur l'instance env.cfg (qui pilote bien env.step(), donc la surface brulee reelle), mais la propre prevision a +60 min de heuristique_web (baselines.predicted_area60) construit une INSTANCE FRAICHE de SpreadConfig et retombe donc sur les defauts de classe (k_wind=0.034, proche du calibre 0.034 ; k_slope=3.5 au lieu de 8.0 calibre) -- cela biaise seulement le NOMBRE DE MOYENS que la politique choisit d'envoyer, pas la physique reelle simulee ensuite. ros_scales (fuel.tables(), monkeypatch de fonction) n'a pas cette limite et s'applique correctement partout, y compris dans cette prevision interne.",
+ "mean_ha_saved": 22.7,
+ "ci95_ha_saved": [
+  0.2,
+  67.0
+ ],
+ "significant": true,
+ "pct_reduction": 44.4,
+ "pct_reduction_ci95": [
+  0.7,
+  69.2
+ ],
+ "pct_reduction_significant": true,
+ "per_fire": [
+  {
+   "fid": "958-1990-08-17",
+   "area_ha_real": 4904.0,
+   "burned_ha_before": 76.0,
+   "burned_ha_after": 64.0
+  },
+  {
+   "fid": "5857-2009-07-23",
+   "area_ha_real": 3236.5,
+   "burned_ha_before": 56.0,
+   "burned_ha_after": 56.0
+  },
+  {
+   "fid": "5287-2003-07-15",
+   "area_ha_real": 3083.8,
+   "burned_ha_before": 4.0,
+   "burned_ha_after": 4.0
+  },
+  {
+   "fid": "1090-1994-08-08",
+   "area_ha_real": 2947.6,
+   "burned_ha_before": 8.0,
+   "burned_ha_after": 8.0
+  },
+  {
+   "fid": "1092-1994-08-09",
+   "area_ha_real": 2624.1,
+   "burned_ha_before": 8.0,
+   "burned_ha_after": 8.0
+  },
+  {
+   "fid": "1091-1994-08-09",
+   "area_ha_real": 2379.1,
+   "burned_ha_before": 4.0,
+   "burned_ha_after": 4.0
+  },
+  {
+   "fid": "1106-2020-02-04",
+   "area_ha_real": 1256.9,
+   "burned_ha_before": 28.0,
+   "burned_ha_after": 28.0
+  },
+  {
+   "fid": "5180-2009-07-23",
+   "area_ha_real": 1208.3,
+   "burned_ha_before": 16.0,
+   "burned_ha_after": 16.0
+  },
+  {
+   "fid": "6620-2003-08-07",
+   "area_ha_real": 995.2,
+   "burned_ha_before": 40.0,
+   "burned_ha_after": 40.0
+  },
+  {
+   "fid": "6635-2003-08-09",
+   "area_ha_real": 946.1,
+   "burned_ha_before": 16.0,
+   "burned_ha_after": 16.0
+  },
+  {
+   "fid": "5165-2009-07-23",
+   "area_ha_real": 749.8,
+   "burned_ha_before": 8.0,
+   "burned_ha_after": 8.0
+  },
+  {
+   "fid": "3299-2002-01-30",
+   "area_ha_real": 678.6,
+   "burned_ha_before": 16.0,
+   "burned_ha_after": 16.0
+  },
+  {
+   "fid": "5815-2003-07-28",
+   "area_ha_real": 480.2,
+   "burned_ha_before": 4.0,
+   "burned_ha_after": 4.0
+  },
+  {
+   "fid": "852-1997-03-19",
+   "area_ha_real": 430.8,
+   "burned_ha_before": 20.0,
+   "burned_ha_after": 20.0
+  },
+  {
+   "fid": "703-1992-08-13",
+   "area_ha_real": 429.5,
+   "burned_ha_before": 8.0,
+   "burned_ha_after": 8.0
+  },
+  {
+   "fid": "1099-1990-09-21",
+   "area_ha_real": 409.9,
+   "burned_ha_before": 4.0,
+   "burned_ha_after": 4.0
+  },
+  {
+   "fid": "1093-1994-08-10",
+   "area_ha_real": 404.0,
+   "burned_ha_before": 16.0,
+   "burned_ha_after": 16.0
+  },
+  {
+   "fid": "699-1992-08-13",
+   "area_ha_real": 403.0,
+   "burned_ha_before": 4.0,
+   "burned_ha_after": 4.0
+  },
+  {
+   "fid": "1196-1993-08-18",
+   "area_ha_real": 397.7,
+   "burned_ha_before": 8.0,
+   "burned_ha_after": 8.0
+  },
+  {
+   "fid": "9011-2000-08-19",
+   "area_ha_real": 388.2,
+   "burned_ha_before": 4.0,
+   "burned_ha_after": 4.0
+  },
+  {
+   "fid": "11778-2017-05-30",
+   "area_ha_real": 380.0,
+   "burned_ha_before": 20.0,
+   "burned_ha_after": 20.0
+  },
+  {
+   "fid": "698-1992-08-13",
+   "area_ha_real": 356.4,
+   "burned_ha_before": 4.0,
+   "burned_ha_after": 4.0
+  },
+  {
+   "fid": "7423-2002-08-12",
+   "area_ha_real": 304.1,
+   "burned_ha_before": 4.0,
+   "burned_ha_after": 4.0
+  },
+  {
+   "fid": "2764-2001-07-05",
+   "area_ha_real": 276.7,
+   "burned_ha_before": 4.0,
+   "burned_ha_after": 4.0
+  },
+  {
+   "fid": "1023-1993-07-25",
+   "area_ha_real": 254.9,
+   "burned_ha_before": 4.0,
+   "burned_ha_after": 4.0
+  },
+  {
+   "fid": "7633-1999-07-24",
+   "area_ha_real": 252.7,
+   "burned_ha_before": 12.0,
+   "burned_ha_after": 12.0
+  },
+  {
+   "fid": "9058-2000-08-25",
+   "area_ha_real": 250.5,
+   "burned_ha_before": 40.0,
+   "burned_ha_after": 40.0
+  },
+  {
+   "fid": "5322-2003-07-22",
+   "area_ha_real": 243.1,
+   "burned_ha_before": 56.0,
+   "burned_ha_after": 56.0
+  },
+  {
+   "fid": "11776-2017-03-24",
+   "area_ha_real": 225.6,
+   "burned_ha_before": 40.0,
+   "burned_ha_after": 40.0
+  },
+  {
+   "fid": "9045-2000-08-23",
+   "area_ha_real": 218.8,
+   "burned_ha_before": 20.0,
+   "burned_ha_after": 20.0
+  },
+  {
+   "fid": "2205-2022-03-28",
+   "area_ha_real": 197.5,
+   "burned_ha_before": 76.0,
+   "burned_ha_after": 76.0
+  },
+  {
+   "fid": "9055-2000-08-25",
+   "area_ha_real": 189.4,
+   "burned_ha_before": 4.0,
+   "burned_ha_after": 4.0
+  },
+  {
+   "fid": "635-1996-07-08",
+   "area_ha_real": 185.6,
+   "burned_ha_before": 4.0,
+   "burned_ha_after": 4.0
+  },
+  {
+   "fid": "11634-2017-08-02",
+   "area_ha_real": 185.5,
+   "burned_ha_before": 1696.0,
+   "burned_ha_after": 192.0
+  },
+  {
+   "fid": "6636-2003-08-09",
+   "area_ha_real": 180.8,
+   "burned_ha_before": 236.0,
+   "burned_ha_after": 200.0
+  },
+  {
+   "fid": "3426-2003-05-06",
+   "area_ha_real": 173.6,
+   "burned_ha_before": 24.0,
+   "burned_ha_after": 24.0
+  },
+  {
+   "fid": "1238-1993-08-24",
+   "area_ha_real": 172.2,
+   "burned_ha_before": 20.0,
+   "burned_ha_after": 20.0
+  },
+  {
+   "fid": "1237-1993-08-24",
+   "area_ha_real": 134.6,
+   "burned_ha_before": 8.0,
+   "burned_ha_after": 8.0
+  },
+  {
+   "fid": "6742-2017-08-15",
+   "area_ha_real": 130.0,
+   "burned_ha_before": 4.0,
+   "burned_ha_after": 4.0
+  },
+  {
+   "fid": "9059-2000-08-25",
+   "area_ha_real": 128.9,
+   "burned_ha_before": 16.0,
+   "burned_ha_after": 16.0
+  },
+  {
+   "fid": "4863-2017-07-17",
+   "area_ha_real": 121.8,
+   "burned_ha_before": 12.0,
+   "burned_ha_after": 12.0
+  },
+  {
+   "fid": "1028-1994-08-12",
+   "area_ha_real": 120.1,
+   "burned_ha_before": 8.0,
+   "burned_ha_after": 8.0
+  },
+  {
+   "fid": "1097-1994-09-08",
+   "area_ha_real": 119.6,
+   "burned_ha_before": 4.0,
+   "burned_ha_after": 4.0
+  },
+  {
+   "fid": "1027-1994-08-12",
+   "area_ha_real": 114.9,
+   "burned_ha_before": 28.0,
+   "burned_ha_after": 28.0
+  },
+  {
+   "fid": "6064-2001-08-23",
+   "area_ha_real": 100.1,
+   "burned_ha_before": 8.0,
+   "burned_ha_after": 8.0
+  },
+  {
+   "fid": "-2020-02-11#SARI-SOLENZARA#1",
+   "area_ha_real": 99.7,
+   "burned_ha_before": 20.0,
+   "burned_ha_after": 20.0
+  },
+  {
+   "fid": "851-1997-03-19",
+   "area_ha_real": 97.8,
+   "burned_ha_before": 28.0,
+   "burned_ha_after": 28.0
+  },
+  {
+   "fid": "5246-2014-09-01",
+   "area_ha_real": 93.7,
+   "burned_ha_before": 8.0,
+   "burned_ha_after": 8.0
+  },
+  {
+   "fid": "9384-2009-07-20",
+   "area_ha_real": 92.7,
+   "burned_ha_before": 56.0,
+   "burned_ha_after": 56.0
+  },
+  {
+   "fid": "5292-2003-07-16",
+   "area_ha_real": 90.7,
+   "burned_ha_before": 4.0,
+   "burned_ha_after": 4.0
+  },
+  {
+   "fid": "8229-2001-09-10",
+   "area_ha_real": 87.0,
+   "burned_ha_before": 20.0,
+   "burned_ha_after": 20.0
+  },
+  {
+   "fid": "942-1998-07-15",
+   "area_ha_real": 86.2,
+   "burned_ha_before": 12.0,
+   "burned_ha_after": 12.0
+  },
+  {
+   "fid": "5532-2015-08-30",
+   "area_ha_real": 85.3,
+   "burned_ha_before": 4.0,
+   "burned_ha_after": 4.0
+  },
+  {
+   "fid": "6928-1999-06-30",
+   "area_ha_real": 83.6,
+   "burned_ha_before": 4.0,
+   "burned_ha_after": 4.0
+  },
+  {
+   "fid": "1187-1993-08-17",
+   "area_ha_real": 81.3,
+   "burned_ha_before": 12.0,
+   "burned_ha_after": 12.0
+  },
+  {
+   "fid": "666-2019-01-01",
+   "area_ha_real": 78.6,
+   "burned_ha_before": 44.0,
+   "burned_ha_after": 44.0
+  },
+  {
+   "fid": "605-1996-06-21",
+   "area_ha_real": 75.7,
+   "burned_ha_before": 28.0,
+   "burned_ha_after": 28.0
+  },
+  {
+   "fid": "3618-2001-07-19",
+   "area_ha_real": 73.3,
+   "burned_ha_before": 8.0,
+   "burned_ha_after": 8.0
+  },
+  {
+   "fid": "866-2022-01-27",
+   "area_ha_real": 72.0,
+   "burned_ha_before": 60.0,
+   "burned_ha_after": 60.0
+  },
+  {
+   "fid": "8234-2001-09-10",
+   "area_ha_real": 71.9,
+   "burned_ha_before": 28.0,
+   "burned_ha_after": 28.0
+  },
+  {
+   "fid": "669-2019-02-23",
+   "area_ha_real": 70.9,
+   "burned_ha_before": 24.0,
+   "burned_ha_after": 24.0
+  },
+  {
+   "fid": "6894-1999-06-26",
+   "area_ha_real": 68.3,
+   "burned_ha_before": 12.0,
+   "burned_ha_after": 12.0
+  },
+  {
+   "fid": "9057-2007-10-20",
+   "area_ha_real": 67.7,
+   "burned_ha_before": 152.0,
+   "burned_ha_after": 140.0
+  },
+  {
+   "fid": "4876-2017-08-02",
+   "area_ha_real": 61.0,
+   "burned_ha_before": 4.0,
+   "burned_ha_after": 4.0
+  },
+  {
+   "fid": "1272-1997-10-12",
+   "area_ha_real": 58.8,
+   "burned_ha_before": 4.0,
+   "burned_ha_after": 4.0
+  },
+  {
+   "fid": "6099-2001-08-28",
+   "area_ha_real": 57.2,
+   "burned_ha_before": 8.0,
+   "burned_ha_after": 8.0
+  },
+  {
+   "fid": "6882-1999-06-25",
+   "area_ha_real": 53.7,
+   "burned_ha_before": 104.0,
+   "burned_ha_after": 104.0
+  },
+  {
+   "fid": "9012-2000-08-19",
+   "area_ha_real": 51.0,
+   "burned_ha_before": 24.0,
+   "burned_ha_after": 24.0
+  },
+  {
+   "fid": "967-1997-07-16",
+   "area_ha_real": 50.6,
+   "burned_ha_before": 152.0,
+   "burned_ha_after": 152.0
+  }
+ ],
+ "n_tied": 65,
+ "n_improved": 4,
+ "n_worse": 0,
+ "max_single_fire_saving_ha": 1504.0,
+ "distribution_note": "65/69 feux lies ; 0/69 ou la politique proposee fait moins bien ; 4/69 ou elle fait mieux, dont un ecart maximal de 1504.0 ha sur un seul feu. Gain tire par quelques feux qui s'emballent, pas uniforme sur l'ensemble.",
+ "calibrated_params_used": {
+  "ros_grass": 0.7855886631675945,
+  "ros_maquis": 0.5656694291153045,
+  "ros_broadleaf": 0.535892590124654,
+  "ros_conifer": 1.4398483915702947,
+  "k_wind": 0.033920244874704325,
+  "k_slope": 8.0,
+  "moist_scale": 0.6041813568076924
+ },
+ "caveat": "Ignition (position+date), localisation et vent sont REELS pour chaque feu retenu (station meteo la plus proche a la date exacte) ; terrain, routes et casernes sont ceux du monde reel (web/public/data/world.json). La physique de propagation (ros par combustible, k_wind, k_slope) est CALIBREE sur ces memes 69 feux, pas une mesure directe. L'humidite du combustible et toute la mecanique de suppression/extinction (rayon d'action des moyens, duree d'engagement) restent des hypotheses de modelisation, non mesurees -- comme pour la comparaison synthetique existante. La prevision interne de heuristique_web (nombre de moyens a envoyer) n'utilise pas le k_slope calibre (voir method_notes) ; seule la dynamique reelle simulee en beneficie."
+}
