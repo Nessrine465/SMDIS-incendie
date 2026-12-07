@@ -120,9 +120,9 @@ classDiagram
 | `FaitOccupationSol` | une classe d'occupation du sol d'une commune pour un millésime | S12 |
 
 ## Dimension territoire de type 2
-`DimTerritoire` garde l'historique : chaque commune a une ligne par version valide (par exemple `20004` jusqu'au 31/12/1975 puis `2A004` à partir du 01/01/1976), avec `valid_from`, `valid_to` et `current_code`. Un fait est relié à la version valide à sa date. Données construites : 251 lignes (`data/staging/territory/dim_territory.csv`).
+`DimTerritoire` garde l'historique : chaque commune a une ligne par version valide (par exemple `20004` jusqu'au 31/12/1975 puis `2A004` à partir du 01/01/1976), avec `valid_from`, `valid_to` et `current_code`. Un fait est relié à la version valide à sa date. Données construites : 254 lignes (`data/staging/territory/dim_territory.csv`).
 
 ## Ce qui est construit
-- `DimTerritoire` : 251 lignes (`pipeline/territory/build_dim_territory.py`), validée par six tests (`pipeline/territory/test_dim_territory.py`, tous réussis : clé unique, périodes sans chevauchement ni trou, une version courante par commune, 124 communes égales à S11, anciens codes présents).
+- `DimTerritoire` : 254 lignes (`pipeline/territory/build_dim_territory.py`), dont 3 communes absorbées (Tivolaggio par Propriano en 1974 ; Poggio-di-Tallano et Sant’Andréa-di-Tallano par Sainte-Lucie-de-Tallano en 1965), validée par sept tests (`pipeline/territory/test_dim_territory.py`, tous réussis : clé unique, périodes sans chevauchement ni trou sur la lignée principale, une version courante par commune, 124 communes égales à S11, anciens codes présents, communes absorbées closes la veille de leur fusion).
 - `DimStation` : 252 postes dont 104 en Corse-du-Sud (`pipeline/weather/build_station_crosswalk.py`, sortie `data/staging/weather/station_crosswalk.csv`).
 - Les tables de faits sont définies par leurs règles dans `02-lineage.md` ; elles seront chargées par le pipeline (étape suivante du plan : v0.1 du pipeline).

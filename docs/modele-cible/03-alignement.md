@@ -11,7 +11,7 @@ Comment conclure que deux données différentes, dans des formats différents, d
 
 ## 2. Code département : `20` contre `2A` / `2B`
 - **Problème.** Avant le 01/01/1976 la Corse est le département `20`, et les communes ont des codes `20xxx`. Depuis, elles ont `2Axxx` ou `2Bxxx`. S08 (météo) garde `20` pour toute la Corse. S06 et S15 utilisent `2A` et `2B`.
-- **Règle pour les communes.** `crosswalk.csv` (`20xxx` vers `2Axxx`, 124 lignes, événement 41 « changement de département ») ; `DimTerritoire.current_code` donne le code courant.
+- **Règle pour les communes.** `crosswalk.csv` (`20xxx` vers `2Axxx`, 127 lignes : 124 pour l’événement 41 « changement de département » et 3 pour l’événement 31 « fusion », avec les colonnes `first_change_date` et `hops`) ; `DimTerritoire.current_code` donne le code courant.
 - **Règle pour les stations météo (construite).** S08 donne `LAT` et `LON`, pas de commune. Point-dans-polygone avec les limites de S11 : **104 des 252 postes sont en Corse-du-Sud** ; les 148 autres (Haute-Corse ou hors limites) sont ignorés. Script : `pipeline/weather/build_station_crosswalk.py` ; table : `data/staging/weather/station_crosswalk.csv`.
 
 ## 3. Format et sens des dates

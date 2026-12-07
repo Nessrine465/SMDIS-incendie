@@ -18,14 +18,14 @@ Chaque ligne : la donnée du modèle cible, sa source, les transformations, le p
 | `FaitMeteoJour.date_key` | S08 (`AAAAMMJJ`) | converti en date | format différent des autres sources | aucune |
 | `FaitMeteoJour.station_key` | S08 (`NUM_POSTE`, `LAT`, `LON`) | poste rattaché à une commune puis à 2A ou 2B par point-dans-polygone avec S11 (**construit** : 104 postes sur 252 en Corse-du-Sud) | **S08 utilise le code département `20` pour toute la Corse** | fichiers ancien (≤ 2024) et récent (2025+) raccordés ; dates distinctes, sans recouvrement |
 | `FaitMeteoJour.tx`, `rr`, `ffm`, `humidite` | S08 (`TX`, `RR`, `FFM`, `UN`/`UM`) | valeurs vides gardées à NULL, jamais imputées ; indicateurs de qualité conservés ; valeur du jour pour le proxy : médiane des postes de 2A qui mesurent le champ | 4 à 5 postes mesurent l'humidité en 1990, 13 en 2024 ; au moins un poste chaque jour de la saison | aucune |
-| `DimTerritoire.*` | S10 (`v_commune_depuis_1943`, mouvements) | filtre Corse-du-Sud ; une ligne par version valide ; `crosswalk` `20xxx` vers `2Axxx` | codes `20xxx` (avant 1976) contre `2Axxx` ; **construit** (251 lignes) et **testé** (six tests réussis) | aucune |
+| `DimTerritoire.*` | S10 (`v_commune_depuis_1943`, mouvements) | filtre Corse-du-Sud ; une ligne par version valide ; `crosswalk` `20xxx` vers `2Axxx` | codes `20xxx` (avant 1976) contre `2Axxx` ; **construit** (254 lignes) et **testé** (sept tests réussis) | aucune |
 | `DimTerritoire` (population, surface, géométrie) | S11 (`population`, `superficie_cadastrale` en ha, `geometry`) | jointure sur `code_insee` | 124 codes identiques à S10 | population datée 2022 ou 2023 selon la commune : date conservée |
 | `FaitBudgetSdis.montant_eur` | S15 (`Montant`, `Agrégat`) | filtre `Code Département = 2A` ; sélection d'agrégats ; hiérarchie des agrégats documentée | `2A` contre `20` : S15 suit le code des fichiers de feu | agrégats imbriqués : ne pas additionner |
 | `FaitOccupationSol.superficie_ha` | S12 (postes CORINE) | filtre sur les codes `2A…` ; jointure aux communes par code ; millésimes 1990, 2000 révisé, 2006 révisé, 2012 révisé, 2018 | colonne `cog_commune_2010` : les 124 communes de 2A sont les mêmes qu'en 2026 | deux versions pour 2000, 2006 et 2012 (`CLC 2000` et `CLC 2000 révisée`, etc.) : on garde la version révisée |
 | Contours de feux (table séparée, pour la carte) | S03 (`ID_DDT2A`, `SURFACE`) | jointure sur `ID_DDT2A` ; `SURFACE` en ha ; `SASION` corrigé en `SAISON` | 1 368 contours sur 1 380 retrouvent un départ | surfaces cohérentes (médiane du rapport 1,0) |
 
 ## Ce qui est exécuté
-- `DimTerritoire` (`pipeline/territory/build_dim_territory.py`) et ses six tests.
+- `DimTerritoire` (`pipeline/territory/build_dim_territory.py`) et ses sept tests (`test_dim_territory.py`).
 - La table des stations (`pipeline/weather/build_station_crosswalk.py`).
-- Les règles de déduplication ont été **mesurées** sur les données (voir `04`), pas encore codées en table.
+- Les règles de déduplication des départs de feu sont codées dans `sim/firesim/fires_clean.py` (plan `docs/issues/fires-cleaning-plan.md`, implémenté le 2026-12-10).
 Les autres lignes sont des règles écrites, qui seront codées dans le pipeline v0.1.
