@@ -1,60 +1,64 @@
-# 🔥 SMDIS — Feux de forêt en Corse
+# SMDIS — Gestion des feux de forêt en Corse
 
-**Plateforme Data & IA d’aide à la décision pour le SDIS 2A**
-
-🔗 [Accéder au dashboard interactif Streamlit](LIEN_STREAMLIT)
+**Projet Data, IA et simulation d'aide à la décision pour le SDIS de Corse-du-Sud.**
 
 ## Présentation
 
-SMDIS est un projet Data & Intelligence Artificielle visant à anticiper les risques d’incendie en Corse, à optimiser les ressources du SDIS 2A et à améliorer la prise de décision opérationnelle pour la saison 2027.
+SMDIS accompagne la préparation de la saison des feux 2027 en croisant des données historiques, météorologiques et territoriales. Le projet aide à identifier les risques, à comparer l'allocation des moyens et à améliorer la coordination des interventions. Il comprend un tableau de bord d'indicateurs et une simulation interactive des incendies.
 
 ## Problématique
 
-Comment exploiter les données historiques, météorologiques et territoriales pour anticiper les incendies et optimiser les stratégies d’intervention ?
+Comment repérer les zones et périodes les plus exposées, répartir les moyens disponibles et définir les conditions de déclenchement d'un dispositif renforcé ?
 
 ## Objectifs
 
-- Identifier les zones à risque.
-- Anticiper les départs de feu.
-- Optimiser l’allocation des ressources.
-- Déterminer les seuils de déclenchement du dispositif renforcé.
-- Améliorer la coordination des interventions.
+- Analyser les départs de feu et les facteurs de risque.
+- Comparer des scénarios de couverture du territoire et d'engagement des moyens.
+- Visualiser la propagation d'un incendie selon les conditions choisies.
+- Présenter les résultats dans un tableau de bord clair pour soutenir la décision.
 
 ## Pipeline de données
 
-- **Ingestion :** collecte des données historiques, météorologiques et territoriales.
-- **Raw :** stockage des données brutes.
-- **Staging :** nettoyage, normalisation et contrôles qualité.
-- **Consolidated :** intégration dans le modèle de données cible.
+Les sources historiques, météo et territoire passent par l'ingestion, le stockage brut, le nettoyage et les contrôles qualité, puis l'intégration dans un modèle consolidé. Ce modèle alimente les indicateurs, la simulation et le tableau de bord.
 
-## Architecture de la solution
+Les données sont documentées dans [`sources/fiches/`](sources/fiches/) et les choix de traitement dans [`docs/`](docs/). Les fichiers bruts volumineux ne sont pas inclus dans le dépôt.
 
-    Sources de données
-            ↓
-    Pipeline Data Engineering
-            ↓
-    Modèle de données consolidé
-            ↓
-    Machine Learning & Simulation
-            ↓
-    Dashboard Streamlit
-            ↓
-    Aide à la décision opérationnelle
+## Organisation du dépôt
 
-## Dashboard & KPI
+| Répertoire | Contenu |
+| --- | --- |
+| `docs/` | Analyses, modèle cible et méthodologie |
+| `sources/fiches/` | Fiches de provenance des données |
+| `pipeline/` et `data/` | Traitements et données intermédiaires |
+| `sim/` | Modèle de propagation et calculs de couverture |
+| `web/` | Carte et simulation 3D interactive |
+| `dashboard/` | Application Streamlit et indicateurs |
 
-- Cartographie des zones à risque.
-- Analyse des départs de feu et des surfaces brûlées.
-- Indicateurs météorologiques.
-- Analyse géographique et temporelle.
-- Simulation des stratégies d’intervention.
+## Lancer le projet
 
+Prérequis : Python 3, Node.js et npm. Depuis la racine du dépôt :
+
+```bash
+python3 -m venv sim/.venv
+sim/.venv/bin/pip install -r sim/requirements.txt
+cd web && npm ci && cd ..
+./start-sim.sh
+```
+
+La simulation est accessible sur **http://127.0.0.1:5173**. Pour lancer le tableau de bord dans un autre terminal :
+
+```bash
+sim/.venv/bin/pip install -r dashboard/requirements.txt
+sim/.venv/bin/streamlit run dashboard/app.py
+```
 
 ## Équipe projet
 
 | Membre | Rôle |
-|---|---|
+| --- | --- |
 | Menad Ouassim | Chef de projet |
-| Ahmed Mokni | Responsable sources |
+| Ahmed Mokni | Responsable sources de données |
 | Nessrine Bouzrina | Responsable qualité et conformité |
-| Yassine El Karimi | Responsable pipeline et modèle |
+| Yassine El Karimi | Responsable pipeline et modélisation |
+
+> Les scénarios utilisent aussi des hypothèses sur les moyens et certains paramètres du feu. Les résultats servent à comparer des options, pas à guider une intervention réelle.
