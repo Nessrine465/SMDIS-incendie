@@ -2,7 +2,9 @@
 
 **Projet Data, IA et simulation d'aide à la décision pour le SDIS de Corse-du-Sud.**
 
-**[Ouvrir le tableau de bord Streamlit](https://smdis-incendie-dashboard.onrender.com)**
+## Tableau de bord en ligne
+
+[Ouvrir le tableau de bord Streamlit](https://smdis-incendie-dashboard.onrender.com)
 
 ## Présentation
 
