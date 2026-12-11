@@ -2,6 +2,8 @@
 
 **Projet Data, IA et simulation d'aide à la décision pour le SDIS de Corse-du-Sud.**
 
+**[Ouvrir le tableau de bord Streamlit](https://smdis-incendie-dashboard.onrender.com)**
+
 ## Présentation
 
 SMDIS accompagne la préparation de la saison des feux 2027 en croisant des données historiques, météorologiques et territoriales. Le projet aide à identifier les risques, à comparer l'allocation des moyens et à améliorer la coordination des interventions. Il comprend un tableau de bord d'indicateurs et une simulation interactive des incendies.
@@ -33,24 +35,6 @@ Les données sont documentées dans [`sources/fiches/`](sources/fiches/) et les 
 | `sim/` | Modèle de propagation et calculs de couverture |
 | `web/` | Carte et simulation 3D interactive |
 | `dashboard/` | Application Streamlit et indicateurs |
-
-## Lancer le projet
-
-Prérequis : Python 3, Node.js et npm. Depuis la racine du dépôt :
-
-```bash
-python3 -m venv sim/.venv
-sim/.venv/bin/pip install -r sim/requirements.txt
-cd web && npm ci && cd ..
-./start-sim.sh
-```
-
-La simulation est accessible sur **http://127.0.0.1:5173**. Pour lancer le tableau de bord dans un autre terminal :
-
-```bash
-sim/.venv/bin/pip install -r dashboard/requirements.txt
-sim/.venv/bin/streamlit run dashboard/app.py
-```
 
 ## Équipe projet
 
