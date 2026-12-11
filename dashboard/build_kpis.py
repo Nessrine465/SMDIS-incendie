@@ -75,6 +75,8 @@ def build_kpi_ignition_location():
         "n_inside": n_inside,
         "n_outside_pct": round(100 * n_outside / n_total, 1),
         "n_outside": n_outside,
+        # point sur la limite du contour : "exterieur" pour contains(), mais pas une erreur de position
+        "n_on_edge": sum(d <= 1 for d in outside_dists_m),
         "outside_dist_mean_m": round(float(np.mean(outside_dists_m)), 1) if outside_dists_m else None,
         "outside_dist_median_m": round(float(np.median(outside_dists_m)), 1) if outside_dists_m else None,
         "outside_dist_max_m": round(float(np.max(outside_dists_m)), 1) if outside_dists_m else None,

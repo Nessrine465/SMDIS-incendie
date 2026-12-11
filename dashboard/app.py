@@ -423,6 +423,10 @@ if kv or kr:
 # --- KPI 2 : couverture visuelle du territoire (detection) ---------------------
 if kc:
     st.header(kc["label"])
+    st.markdown(
+        "**Objectif : disposer d'images du feu en direct pour intervenir plus vite, "
+        "localiser son départ avec plus de précision et ainsi limiter les feux mal reportés.**"
+    )
 
     st.markdown(
         f"""
@@ -498,6 +502,19 @@ if kc:
             "Vert foncé et cercle noir = portée théorique de la vigie par mauvaises conditions (13,4 km). "
             "Cercles verts = champ visuel illustratif de 3 km autour des casernes, non mesuré. "
             "Terre cuite = reste du territoire ; la portée supplémentaire par beau temps n'est pas affichée."
+        )
+
+    loc = (kv or {}).get("ignition_location")
+    if loc:
+        n_wrong = loc["n_outside"] - loc["n_on_edge"] + loc["n_no_match"]
+        pct_wrong = f"{100 * n_wrong / loc['n_total_fires']:.1f}".replace(".", ",")
+        st.markdown(
+            '<div class="kpi-row"><div class="kpi-tile critical">'
+            f'<div class="kpi-value">{n_wrong}</div>'
+            f'<div class="kpi-label">Feux mal reportés sur {loc["n_total_fires"]} ({pct_wrong} %) : point de départ '
+            'enregistré hors de la zone brûlée (1990-2024)</div>'
+            '</div></div>',
+            unsafe_allow_html=True,
         )
 
     det_df = pd.DataFrame(kc["detection_methods"])[["nom", "portee_km", "delai_detection_min"]]
