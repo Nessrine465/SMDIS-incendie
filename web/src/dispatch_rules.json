@@ -1,0 +1,15 @@
+{
+  "_note": "Source unique des regles partagees par web/src (sim.js, equipment.js) et sim/firesim (baselines.py, coverage.py). Hypotheses de travail non sourcees.",
+  "ccf_units": {
+    "base": 2,
+    "thresholds": [
+      { "min_area60_ha": 300, "units": 6 },
+      { "min_area60_ha": 100, "units": 4 }
+    ]
+  },
+  "ccf_speed_kmh": {
+    "route": 55,
+    "secondaire_factor": 0.8,
+    "piste": 20
+  }
+}

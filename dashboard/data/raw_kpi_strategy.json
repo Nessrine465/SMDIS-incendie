@@ -1,0 +1,123 @@
+{
+ "source_files": {
+  "tactics_json": "web/public/data/tactics.json",
+  "tactics_js": "web/src/tactics.js",
+  "sim_js": "web/src/sim.js",
+  "sim_dir": "sim/"
+ },
+ "total_rules": 28,
+ "rule_id_range": "T01-T28",
+ "active_rules": 22,
+ "excluded_rules": 6,
+ "exclusion_detail": {
+  "excluded_by_explicit_reason_in_tactics_js": [
+   "T07",
+   "T17",
+   "T23",
+   "T25"
+  ],
+  "excluded_by_unverified_or_no_source_status": [
+   "T08",
+   "T19"
+  ],
+  "note": "tactics.json itself has no 'active' field. Exclusion is computed at runtime in tactics.js (EXCLUSION_REASONS map + exclusionReason(): any rule with statut === 'non verifie' or source === 'aucune' is auto-excluded). 28 - 6 = 22 active, matching prior session's count."
+ },
+ "example_rules_verbatim": [
+  {
+   "id": "T01",
+   "titre": "Feu naissant : attaque immédiate et massive",
+   "conditions": {
+    "taille_feu": [
+     "naissant"
+    ],
+    "vent": [
+     "faible",
+     "modere"
+    ],
+    "acces": [
+     "route",
+     "piste"
+    ],
+    "enjeux": [
+     "aucun",
+     "habitations",
+     "infrastructures"
+    ],
+    "renforts_delai_min": [
+     "moins_de_15",
+     "15_a_30",
+     "plus_de_30"
+    ]
+   },
+   "action": "attaquer",
+   "statut": "publie"
+  },
+  {
+   "id": "T06",
+   "titre": "Vent fort : pas d'attaque de front",
+   "conditions": {
+    "taille_feu": [
+     "petit",
+     "moyen",
+     "grand"
+    ],
+    "vent": [
+     "fort"
+    ],
+    "acces": [
+     "route",
+     "piste",
+     "difficile"
+    ],
+    "enjeux": [
+     "aucun",
+     "habitations",
+     "infrastructures"
+    ],
+    "renforts_delai_min": [
+     "moins_de_15",
+     "15_a_30",
+     "plus_de_30"
+    ]
+   },
+   "action": "tenir",
+   "statut": "publie"
+  },
+  {
+   "id": "T20",
+   "titre": "Contre-feu : décision du COS uniquement",
+   "conditions": {
+    "taille_feu": [
+     "moyen",
+     "grand"
+    ],
+    "vent": [
+     "faible",
+     "modere"
+    ],
+    "acces": [
+     "route",
+     "piste"
+    ],
+    "enjeux": [
+     "aucun",
+     "habitations",
+     "infrastructures"
+    ],
+    "renforts_delai_min": [
+     "15_a_30",
+     "plus_de_30"
+    ]
+   },
+   "action": "contre_feu",
+   "statut": "publie"
+  }
+ ],
+ "rules_with_structured_condition": 22,
+ "rules_free_text_only": 0,
+ "structured_condition_detail": "Every rule in tactics.json (all 28, hence all 22 active) carries a 'conditions' object with 5 categorical dimensions (taille_feu, vent, acces, enjeux, renforts_delai_min), each an array of allowed values from a fixed vocabulary (DIMENSIONS in tactics.js). This is machine-evaluable: tactics.js:evaluateRule() programmatically matches a computed context against these arrays. So 0 rules are free-text-only in the conditions sense. However, two of the conditions dimensions ('enjeux' and 'renforts_delai_min') are HARD-CODED to null/unknown by tactics.js:buildContext() ('ne sont pas calculables dans la simulation actuelle : toujours null', tactics.js:149-150), so in practice any rule whose enjeux/renforts conditions are constraining (narrower than the full vocabulary) can never resolve to a certain 'yes' match today -- it is structurally gated but not fully actionable given current inputs.",
+ "simulation_uses_tactics_engine": false,
+ "simulation_uses_tactics_engine_evidence": "grep -rniE 'tactic|doctrine|contre.feu|forestage|debroussaillement|br[uu]lage' over sim/ (*.py, hors .venv) returned zero matches. The Python dispatch/outcome simulation that computes burned area (sim/firesim/env.py, baselines.py) has no import of, or reference to, tactics.json or any doctrine concept.",
+ "viewer_uses_tactics_for_decisions": false,
+ "viewer_uses_tactics_for_decisions_evidence": "PARTIAL NUANCE, not a flat zero: web/src/tactics.js is imported by two files, not none. web/src/sim.js:5 imports {buildContext, matchRules} from tactics.js and web/src/sim.js:59-65 defines Simulation.tacticsFor(u), which builds a context and matches doctrine rules. BUT this is called only from web/src/main.js:113-126 renderTactics(), which renders the matched rules as read-only HTML text in the unit side-panel ('Proposition de doctrine, pas un ordre : décision du COS'). The actual dispatch decision in web/src/sim.js (dispatch() at line ~120, driven by wantedUnits() at line 113-118) uses a hardcoded heuristic on predicted burned area ('a60 >= 300 ? 6 : a60 >= 100 ? 4 : 2') and is explicitly commented 'REGLE HEURISTIQUE provisoire (a remplacer par tactics.json)' -- i.e. the author's own comment confirms tactics.json does NOT yet feed the dispatch count/choice even in this client-side toy sim, only the display panel. web/src/main.js:6 also imports loadDoctrine/loadJson/STATUS_LABEL from tactics.js for the same display purpose. No other web/src file imports tactics.js."
+}
