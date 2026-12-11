@@ -1,3 +1,4 @@
+
 # Feux de forêt en Corse-du-Sud (SDIS 2A)
 
 **Région :** Corse (département de la Corse-du-Sud, 2A, et Haute-Corse, 2B, pour la comparaison régionale)
@@ -48,3 +49,18 @@ Un rôle veut dire posséder et relire un domaine, pas seulement y travailler : 
 
 ## Données brutes
 Les données brutes (325 Mo) ne sont pas dans le dépôt. Chaque fiche donne l'origine du fichier.
+
+# SMDIS-incendie
+
+## Suivi de l'avancement
+
+L'avancement du projet est consultable en ligne : **https://smdis-progress-tracker.vercel.app**
+
+Le site montre le pipeline de données, les moteurs de couverture et d'acheminement du personnel proposés, et la boucle d'apprentissage du modèle d'engagement. Cliquez sur une source pour voir ses liens et ce que nous en avons tiré.
+
+## Où se trouve le travail
+
+Pour l'instant, l'essentiel du travail se trouve sur la branche [`dev`](https://github.com/Nessrine465/SMDIS-incendie/tree/dev) : README du projet, énoncé et documents d'analyse.
+
+Le code du site de suivi est sur la branche [`progress-tracker`](https://github.com/Nessrine465/SMDIS-incendie/tree/progress-tracker).
+
