@@ -3,8 +3,13 @@
 import { dijkstraTo, nearestNode, pathFrom } from "./roads.js";
 import { EQUIPMENT, ccfUnits, speedMps } from "./equipment.js";
 import { buildContext, matchRules } from "./tactics.js";
+import { stepSuppression } from "./suppression.js";
 
 export const TURNOUT_S = 300;       // delai de depart apres alerte : hypothese, non verifiee
+export const PATROL_TURNOUT_S = 60;       // delai de depart d'un CCF deja en patrouille : hypothese
+export const REINFORCE_AFTER_S = 15 * 60; // feu non maitrise : un renfort toutes les 15 min apres la premiere arrivee (hypothese)
+export const REINFORCE_CCF = 3;           // CCF par demande de renfort (hypothese)
+export const REINFORCE_MAX = 6;           // nombre maximal de demandes de renfort par feu (hypothese)
 export const GPS_PERIOD_S = 5;      // un point GPS toutes les 5 s simulees
 export const GPS_SIGMA_M = 6;       // bruit GPS simule (ecart type, metres)
 export const START_CLOCK_S = 14 * 3600;  // l'horloge de simulation demarre a 14:00
@@ -77,7 +82,7 @@ export class Simulation {
         const [x, y] = this.geo.lonLatToXY(st.lon, st.lat);
         this.units.push({
           id: `${st.id}-${type}${k + 1}`, type, stationId: st.id, stationName: st.name,
-          status: "caserne", x, y, speedKmh: 0, incidentId: null, route: null,
+          status: "caserne", x, y, home: { x, y }, speedKmh: 0, incidentId: null, route: null,
           gps: { lon: st.lon, lat: st.lat, t: 0 }, trail: [],
           instruction: "Disponible à la caserne.",
         });
@@ -93,33 +98,98 @@ export class Simulation {
     return ev;
   }
 
-  /** Enregistre un feu signale. `spread` vient du modele (serveur) ; null si indisponible. */
-  reportFire(lon, lat, params, spread) {
+  /**
+   * Enregistre un depart de feu. `spread` vient du modele (serveur) ; null si indisponible.
+   * Sans `detection` : le feu est connu tout de suite (signalement). Avec { afterS, by } : il reste
+   * « non détecté » (aucun moyen engage, aucune prevision annoncee) jusqu'a t0 + afterS, dans step().
+   */
+  reportFire(lon, lat, params, spread, detection) {
     const id = this.incidents.length + 1;
     const [x, y] = this.geo.lonLatToXY(lon, lat);
-    const inc = { id, lon, lat, x, y, t0: this.t, params, spread, units: [], status: "signalé", ground: groundAt(this.world, this.geo, x, y) };
+    const inc = {
+      id, lon, lat, x, y, t0: this.t, params, spread, units: [], ground: groundAt(this.world, this.geo, x, y),
+      status: detection ? "non détecté" : "signalé", detectedAt: detection ? null : this.t,
+      detectAt: detection ? this.t + detection.afterS : this.t, detectedBy: detection?.by ?? "signalement",
+      firstArrivalAt: null, reinforcements: 0,
+    };
     this.incidents.push(inc);
-    this.log("report", `Feu n°${id} signalé (${lat.toFixed(4)}, ${lon.toFixed(4)}) — vent ${params.wind_kmh} km/h, cap ${params.wind_dir_deg}°.`, { incidentId: id });
-    if (spread) {
-      const a = spread.areas_ha;
-      this.log("spread", `Prévision du modèle (non calibré) : ${a["30"] ?? "?"} ha à +30 min, ${a["60"] ?? "?"} ha à +1 h, ${a["120"] ?? "?"} ha à +2 h.`, { incidentId: id });
-    } else {
-      this.log("warn", "Serveur de propagation indisponible : pas de prévision, envoi des moyens par défaut.", { incidentId: id });
+    const where = `(${lat.toFixed(4)}, ${lon.toFixed(4)}) — vent ${params.wind_kmh} km/h, cap ${params.wind_dir_deg}°`;
+    if (detection) {
+      this.log("report", `Départ de feu n°${id} ${where}. Non détecté pour l'instant.`, { incidentId: id });
+      return inc;
     }
+    this.log("report", `Feu n°${id} signalé ${where}.`, { incidentId: id });
+    this.announce(inc);
     this.dispatch(inc);
     return inc;
   }
 
-  /** Nombre de moyens a envoyer : REGLE HEURISTIQUE provisoire (dispatch_rules.json, partagee avec sim/). */
-  wantedUnits(inc) {
-    return { CCF: ccfUnits(inc.spread?.areas_ha?.["60"] ?? 0), VLHR: 1 };
+  /** Prevision du modele, annoncee seulement une fois le feu connu de l'operateur. */
+  announce(inc) {
+    const id = inc.id;
+    if (inc.spread) {
+      const a = inc.spread.areas_ha;
+      this.log("spread", `Prévision du modèle (non calibré) : ${a["30"] ?? "?"} ha à +30 min, ${a["60"] ?? "?"} ha à +1 h, ${a["120"] ?? "?"} ha à +2 h.`, { incidentId: id });
+    } else {
+      this.log("warn", "Serveur de propagation indisponible : pas de prévision, envoi des moyens par défaut.", { incidentId: id });
+    }
   }
 
-  dispatch(inc) {
+  detect(inc) {
+    inc.detectedAt = inc.detectAt;
+    inc.status = "signalé";
+    this.log("detect", `Feu n°${inc.id} détecté après ${Math.round((inc.detectedAt - inc.t0) / 60)} min (${inc.detectedBy}).`, { incidentId: inc.id });
+    this.announce(inc);
+    this.dispatch(inc, inc.detectedAt);
+  }
+
+  /**
+   * Un CCF par patrouille (items de CoverageModel.plan().patrols), poste au noeud routier le plus proche.
+   * Remplace les patrouilles disponibles ; celles engagees sur un feu sont retirees a leur liberation.
+   */
+  setPatrols(patrols) {
+    this.units = this.units.filter((u) => u.status !== "patrouille");
+    for (const u of this.units) if (u.patrol) u.retired = true;
+    patrols.forEach((p, k) => {
+      const id = `P${k + 1}`;
+      const busy = this.units.find((u) => u.id === id);
+      if (busy) return;
+      const { node } = nearestNode(this.graph, p.post.x, p.post.y);
+      const { x, y } = this.graph.nodes[node];
+      const [lon, lat] = this.geo.xyToLonLat(x, y);
+      this.units.push({
+        id, type: "CCF", patrol: true, node, stationId: id, stationName: `Patrouille ${id} (${p.station.name})`,
+        status: "patrouille", x, y, home: { x, y }, speedKmh: 0, incidentId: null, route: null,
+        gps: { lon, lat, t: this.t }, trail: [], instruction: "En patrouille, disponible.",
+      });
+    });
+  }
+
+  /** Nombre de moyens a envoyer : REGLE HEURISTIQUE provisoire (dispatch_rules.json, partagee avec sim/). */
+  wantedUnits(inc) {
+    // surface prevue 60 min apres MAINTENANT : un feu decouvert tard est deja plus grand
+    let area = inc.spread?.areas_ha?.["60"] ?? 0;
+    const horizon = (this.t - inc.t0) / 60 + 60;
+    if (inc.spread?.arrival && horizon > 60) {
+      const cells = inc.spread.arrival.reduce((n, a) => n + (a >= 0 && a <= horizon), 0);
+      area = (cells * this.geo.cell ** 2) / 10000;
+    }
+    return { CCF: ccfUnits(area), VLHR: 1 };
+  }
+
+  dispatch(inc, at = this.t) {
+    if (!this.engage(inc, this.wantedUnits(inc), at)) {
+      this.log("warn", `Feu n°${inc.id} : aucun moyen disponible ou joignable.`, { incidentId: inc.id });
+      return;
+    }
+    inc.status = "moyens engagés";
+  }
+
+  /** Engage les moyens disponibles qui arrivent le plus tot (delai de depart compris). Renvoie leur nombre. */
+  engage(inc, want, at = this.t) {
     const { node: target, dist } = nearestNode(this.graph, inc.x, inc.y);
     inc.targetNode = target;
     inc.offRoadM = dist;
-    const want = this.wantedUnits(inc);
     const dj = {};
     for (const type of Object.keys(EQUIPMENT.types)) {
       dj[type] = dijkstraTo(this.graph, target, (cls) => speedMps(type, cls));
@@ -128,16 +198,20 @@ export class Simulation {
     const chosen = [];
     for (const [type, n] of Object.entries(want)) {
       const cands = this.units
-        .filter((u) => u.type === type && u.status === "caserne")
-        .map((u) => ({ u, eta: dj[type].time[stationNode[u.stationId]] }))
+        .filter((u) => u.type === type && (u.status === "caserne" || u.status === "patrouille"))
+        .map((u) => {
+          const node = u.patrol ? u.node : stationNode[u.stationId];
+          const turnout = u.patrol ? PATROL_TURNOUT_S : TURNOUT_S;
+          const eta = dj[type].time[node];
+          return { u, type, node, turnout, eta };
+        })
         .filter((c) => Number.isFinite(c.eta))
-        .sort((p, q) => p.eta - q.eta)
+        .sort((p, q) => p.eta + p.turnout - (q.eta + q.turnout))
         .slice(0, n);
-      chosen.push(...cands.map((c) => ({ ...c, type })));
+      chosen.push(...cands);
     }
-    if (!chosen.length) { this.log("warn", `Feu n°${inc.id} : aucun moyen disponible ou joignable.`, { incidentId: inc.id }); return; }
 
-    // regroupement par caserne pour le message d'alerte
+    // regroupement par caserne (ou patrouille) pour le message d'alerte
     const byStation = new Map();
     for (const c of chosen) {
       const k = c.u.stationId;
@@ -150,32 +224,30 @@ export class Simulation {
       list.forEach((c) => { counts[c.type] = (counts[c.type] || 0) + 1; });
       const txt = Object.entries(counts).map(([k, v]) => `${v}×${k}`).join(", ");
       const eta = Math.min(...list.map((c) => c.eta));
-      this.log("alert", `ALERTE → ${name} : ${txt}. Trajet estimé ${Math.round(eta / 60)} min + départ ${TURNOUT_S / 60} min.`, { incidentId: inc.id, stationId: sid });
+      this.log("alert", `ALERTE → ${name} : ${txt}. Trajet estimé ${Math.round(eta / 60)} min + départ ${list[0].turnout / 60} min.`, { incidentId: inc.id, stationId: sid });
     }
     for (const c of chosen) {
-      const path = pathFrom(dj[c.type].prev, this.world.stations.find((s) => s.id === c.u.stationId).node);
-      this.assignRoute(c.u, inc, path, c.type);
+      this.assignRoute(c.u, inc, pathFrom(dj[c.type].prev, c.node), c.type, at, c.turnout);
     }
-    inc.status = "moyens engagés";
+    return chosen.length;
   }
 
-  assignRoute(u, inc, nodePath, type) {
+  assignRoute(u, inc, nodePath, type, at = this.t, turnout = TURNOUT_S) {
     const pts = [{ x: u.x, y: u.y, at: 0, cls: "route" }];
     let cum = 0;
     for (let i = 1; i < nodePath.length; i++) {
-      const a = this.graph.nodes[nodePath[i - 1]], b = this.graph.nodes[nodePath[i]];
+      const b = this.graph.nodes[nodePath[i]];
       const e = this.graph.adj[nodePath[i - 1]].find((q) => q.to === nodePath[i]);
       cum += e.len / speedMps(type, e.cls);
       pts.push({ x: b.x, y: b.y, at: cum, cls: e.cls });
-      void a;
     }
     // trajet nul (le point d'engagement est la caserne elle-meme) : segment de longueur 0
     if (pts.length === 1) pts.push({ x: u.x, y: u.y, at: 0, cls: "route" });
     u.route = { pts, total: cum, nodes: nodePath };
-    u.departAt = this.t + TURNOUT_S;
+    u.departAt = at + turnout;
     u.incidentId = inc.id;
     u.status = "alerté";
-    u.instruction = `Alerté pour le feu n°${inc.id}. Départ dans ${TURNOUT_S / 60} min.`;
+    u.instruction = `Alerté pour le feu n°${inc.id}. Départ dans ${turnout / 60} min.`;
     inc.units.push(u.id);
   }
 
@@ -183,6 +255,7 @@ export class Simulation {
     if (!this.running || dt <= 0) return;
     const t0 = this.t;
     this.t += dt;
+    for (const inc of this.incidents) if (inc.detectedAt === null && this.t >= inc.detectAt) this.detect(inc);
     for (const u of this.units) {
       if (!u.route) continue;
       if (u.status === "alerté" && this.t >= u.departAt) {
@@ -196,11 +269,13 @@ export class Simulation {
         if (el >= u.route.total) {
           u.status = "sur place"; u.speedKmh = 0;
           const inc = this.incidents.find((i) => i.id === u.incidentId);
+          if (inc && u.type === "CCF") inc.firstArrivalAt = Math.min(inc.firstArrivalAt ?? Infinity, u.departAt + u.route.total);
           u.instruction = `Sur place, feu n°${u.incidentId}. Attendre les ordres du COS. Les consignes de doctrine applicables, avec leur source et leur statut, s'affichent ci-dessous.`;
           this.log("arrive", `${u.id} arrivé au point d'engagement du feu n°${u.incidentId} (à ${Math.round(inc?.offRoadM ?? 0)} m du départ de feu).`, { unitId: u.id, incidentId: u.incidentId });
         }
       }
     }
+    this.fight(dt);
     // points GPS simules : un par periode traversee, avec bruit
     const k0 = Math.floor(t0 / GPS_PERIOD_S), k1 = Math.floor(this.t / GPS_PERIOD_S);
     if (k1 > k0) {
@@ -212,6 +287,51 @@ export class Simulation {
         if (u.trail.length > 400) u.trail.shift();
       }
     }
+  }
+
+  /** Lutte (suppression.js) pour les feux detectes ayant des CCF sur place, et demandes de renfort. */
+  fight(dt) {
+    for (const inc of this.incidents) {
+      // sans grille d'arrivee, l'extinction n'est pas modelisee
+      if (inc.detectedAt === null || inc.status === "éteint" || !inc.spread?.arrival) continue;
+      const nCCF = this.units.filter((u) => u.type === "CCF" && u.status === "sur place" && u.incidentId === inc.id).length;
+      if (!nCCF) continue;
+      inc.firstArrivalAt ??= this.t;
+      const span = Math.min(dt, this.t - inc.firstArrivalAt);
+      const out = span > 0 ? stepSuppression(inc, { nCCF, posture: inc.posture ?? null, t: this.t, dt: span, world: this.world }) : null;
+      if (out === "contained") {
+        inc.status = "maîtrisé";
+        this.log("contained", `Feu n°${inc.id} maîtrisé (modèle de lutte : hypothèses). Noyage en cours.`, { incidentId: inc.id });
+      } else if (out === "extinguished") {
+        inc.status = "éteint";
+        this.log("out", `Feu n°${inc.id} éteint. Moyens de nouveau disponibles.`, { incidentId: inc.id });
+        this.release(inc);
+      } else if (inc.status !== "maîtrisé") this.reinforce(inc);
+    }
+  }
+
+  reinforce(inc) {
+    if (inc.reinforcements >= REINFORCE_MAX || this.t - inc.firstArrivalAt < REINFORCE_AFTER_S * (inc.reinforcements + 1)) return;
+    inc.reinforcements++;
+    const head = `Feu n°${inc.id} non maîtrisé ${Math.round((this.t - inc.firstArrivalAt) / 60)} min après la première arrivée`;
+    this.log("alert", `${head} : demande de renfort (${REINFORCE_CCF}×CCF).`, { incidentId: inc.id });
+    if (!this.engage(inc, { CCF: REINFORCE_CCF })) this.log("warn", `Feu n°${inc.id} : aucun renfort disponible ou joignable.`, { incidentId: inc.id });
+  }
+
+  /**
+   * Feu eteint : les moyens redeviennent disponibles immediatement a leur caserne ou poste
+   * (trajet retour non simule, simplification). inc.units garde la liste des moyens engages.
+   */
+  release(inc) {
+    for (const u of this.units) {
+      if (u.incidentId !== inc.id) continue;
+      u.status = u.patrol ? "patrouille" : "caserne";
+      u.x = u.home.x; u.y = u.home.y; u.speedKmh = 0; u.incidentId = null; u.route = null; u.trail = [];
+      const [lon, lat] = this.geo.xyToLonLat(u.x, u.y);
+      u.gps = { lon, lat, t: this.t };
+      u.instruction = u.patrol ? "En patrouille, disponible." : "Disponible à la caserne.";
+    }
+    this.units = this.units.filter((u) => !(u.retired && u.status === "patrouille"));
   }
 
   moveTo(u, el) {

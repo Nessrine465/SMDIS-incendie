@@ -1,0 +1,62 @@
+/* Briefing d'alerte : maquette en noir et blanc, panneau en couleur à droite. */
+body.alerte { --brief:max(var(--right), 340px); }
+body.alerte #view :is(canvas, .labels) { filter:grayscale(1); }
+body.alerte #right { visibility:hidden; }
+body.alerte :is(#dock, #hint) { right:calc(var(--brief) + 2 * var(--gap)); }
+body.alerte #dock { max-width:calc(100% - var(--left) - var(--brief) - 4 * var(--gap)); }
+body.alerte #feedBox { display:none; }
+
+.brief { position:fixed; z-index:6; top:calc(var(--top) + var(--gap)); right:var(--gap); bottom:calc(var(--ban) + var(--gap)); width:var(--brief);
+  display:flex; flex-direction:column; background:#fff; border:1px solid var(--ink); border-top:4px solid var(--acc); box-shadow:0 14px 40px rgba(20,22,26,.22); }
+.brief[hidden] { display:none; }
+.brief p { margin:0; }
+
+.brief-head { flex:none; padding:10px 14px 11px; border-bottom:1px solid var(--line); }
+.brief-kicker, .brief h3 { margin:0; font-size:10px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); }
+.brief .brief-kicker { color:var(--accInk); }
+.brief .brief-title { display:block; margin:3px 0 1px; font-size:23px; font-weight:800; letter-spacing:-.03em; line-height:1.15; text-transform:none; }
+.brief .brief-title::before { content:none; }
+.brief-when { font-weight:600; }
+.brief .brief-size { margin-top:2px; color:var(--mute); }
+.brief-size b { font:700 15px var(--mono); color:var(--ink); }
+
+.brief-body { flex:1; min-height:0; overflow-y:auto; scrollbar-width:thin; }
+.brief-section { padding:10px 14px; }
+.brief-section + .brief-section { border-top:1px solid var(--line); }
+.brief .brief-posture { margin:4px 0 3px; font-size:21px; font-weight:800; letter-spacing:-.02em; line-height:1.2; color:var(--tac); }
+.brief-reason { font-size:11.5px; color:var(--mute); }
+.brief-options { display:flex; flex-wrap:wrap; gap:4px; margin-top:8px; }
+.brief .brief-option { flex:1 1 auto; min-height:30px; padding:4px 8px; font-size:11px; letter-spacing:0; text-transform:none; white-space:normal; }
+.brief-option:disabled { flex-basis:100%; background:#f4f2ef; }
+.brief-option small { display:block; margin-top:2px; font-size:10px; font-weight:500; color:var(--mute); }
+
+.brief-units { list-style:none; margin:5px 0 0; padding:0; }
+.brief-units li { display:flex; align-items:baseline; gap:8px; padding:2px 0; }
+.brief-units b { flex:none; min-width:30px; font:700 12px var(--mono); }
+.brief-units span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--mute); }
+.brief-units em { margin-left:auto; flex:none; font:600 11.5px var(--mono); }
+.brief-units .brief-none { color:var(--accInk); font-weight:600; }
+
+.brief-table { width:100%; margin-top:6px; border-collapse:collapse; table-layout:fixed; }
+.brief-table :is(th, td) { padding:4px 6px; text-align:right; vertical-align:bottom; border-bottom:1px solid var(--line); }
+.brief-table thead th { font-size:10.5px; line-height:1.2; font-weight:700; }
+.brief-table thead td, .brief-table tbody th { width:36%; padding-left:0; text-align:left; font-size:11.5px; font-weight:500; color:var(--mute); }
+.brief-table tbody td { font:600 12px var(--mono); }
+.brief-table .on { background:#fdf0e8; }
+.brief-table td.pending { font-weight:400; color:var(--mute); }
+
+.brief-foot { flex:none; padding:10px 14px 9px; border-top:1px solid var(--line); }
+.brief .brief-resume { width:100%; min-height:42px; font-size:13px; font-weight:800; background:var(--acc); border-color:var(--acc); }
+.brief .brief-resume:hover { background:#ff7440; border-color:var(--ink); }
+.brief .brief-note { margin-top:6px; font-size:10px; line-height:1.35; color:var(--mute); }
+
+/* téléphone : feuille en bas, la maquette reste visible au-dessus */
+@media (max-width:900px) {
+  body.alerte { --briefH:62vh; }
+  body.alerte #view { bottom:calc(var(--ban) + var(--briefH)); }
+  body.alerte :is(#right, #dock, #hint) { display:none; }
+  .brief { top:auto; left:0; right:0; width:auto; height:var(--briefH); bottom:var(--ban); border-width:4px 0 0; border-top-color:var(--acc); }
+  .brief .brief-title { font-size:20px; }
+  .brief-head { padding-block:7px 8px; }
+  .brief-foot { padding-block:7px 6px; }
+}

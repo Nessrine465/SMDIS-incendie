@@ -1,0 +1,70 @@
+/* Panneau « Couverture » : seul panneau du mode, environ 280 px. */
+.coverage [hidden] { display:none !important; }
+.coverage[hidden] { display:none; }
+.coverage button { letter-spacing:0; text-transform:none; }
+
+.coverage .cov-side { padding-left:1px; }
+.coverage .cov-side button { flex:1; min-height:46px; font-size:16px; font-weight:800; }
+.coverage progress { display:block; width:100%; height:4px; margin-top:6px; accent-color:var(--acc); }
+.coverage .cov-status { margin:4px 0 0; font-size:11px; color:var(--mute); }
+.coverage .cov-status:empty { display:none; }
+
+.cov-numbers { display:grid; grid-template-columns:repeat(3, 1fr); margin:14px 0 12px; }
+.cov-numbers div { display:flex; flex-direction:column; min-width:0; }
+.cov-numbers div + div { padding-left:9px; border-left:1px solid var(--line); }
+.coverage .cov-numbers dt { order:1; margin:0; font-size:11px; font-weight:500; letter-spacing:0; text-transform:none; color:var(--mute); white-space:nowrap; }
+.coverage .cov-numbers dd { margin:0; font-family:var(--sans); white-space:nowrap; }
+.cov-numbers b { font-size:25px; font-weight:800; letter-spacing:-.04em; line-height:1.15; }
+.cov-numbers i { margin-left:1px; font-size:12px; font-style:normal; font-weight:600; color:var(--mute); }
+.coverage .cov-numbers .cov-delta { order:2; font:600 11px var(--mono); color:var(--ok); }
+
+.coverage .cov-mode { padding-left:1px; }
+.coverage .cov-mode button { flex:1 1 auto; min-width:0; min-height:30px; padding:0 4px; font-size:11.5px; }
+.cov-chips { display:flex; gap:4px; margin-top:10px; }
+.cov-chips button { flex:1; display:flex; align-items:center; justify-content:center; gap:5px; min-width:0; min-height:28px; padding:0 4px; font-size:11px; font-weight:500; color:var(--mute); border-color:var(--line); }
+.cov-chips button::before { content:""; flex:none; width:8px; height:8px; border:1px solid var(--edge); }
+.cov-chips button.on { color:var(--ink); border-color:var(--edge); }
+.cov-chips button.on::before { background:var(--c); border-color:var(--ink); }
+.coverage .cov-note { margin:10px 0 0; font-size:11px; color:var(--mute); }
+
+.cov-more { border-top:1px solid var(--line); }
+.coverage details.cov-more { margin-top:10px; }
+.coverage details.cov-more > summary { min-height:28px; padding:6px 0 0; font-weight:700; color:var(--ink); }
+.coverage .cov-check { display:flex; align-items:flex-start; gap:7px; cursor:pointer; }
+.coverage .cov-check input { flex:none; margin:2px 0 0; accent-color:var(--acc); }
+.coverage .cov-run { width:100%; margin-top:10px; font-weight:700; }
+.coverage .cov-summary { margin:6px 0 0; font-size:11px; color:var(--mute); }
+
+.cov-table { width:100%; margin-top:8px; border-collapse:collapse; font:600 11px var(--mono); }
+.cov-table caption { text-align:left; font:11px var(--sans); color:var(--mute); padding-bottom:3px; }
+.cov-table th, .cov-table td { padding:3px 0 3px 4px; border-top:1px solid var(--line); text-align:right; white-space:nowrap; }
+.cov-table th { font:500 11px var(--sans); color:var(--mute); }
+.cov-table th:first-child { text-align:left; padding-left:0; }
+.cov-table .cov-delta { color:var(--ok); }
+
+.coverage .cov-h { margin:10px 0 0; font-size:11px; font-weight:700; }
+.coverage .cov-h + .cov-roads { margin-top:2px; }
+.cov-roads { list-style:none; margin:8px 0 0; padding:0; max-height:132px; overflow-y:auto; scrollbar-width:thin; }
+.cov-roads:empty { display:none; }
+.cov-roads li { display:grid; grid-template-columns:30px 1fr auto; gap:6px; padding:2px 0; border-top:1px solid var(--line); font:11px var(--mono); cursor:pointer; }
+.cov-roads li:hover { color:var(--acc); }
+.cov-patrols li { grid-template-columns:24px minmax(0,1fr) auto 52px; }
+.cov-patrols li span:last-child { text-align:right; }
+.cov-patrols .cov-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+.cov-caveats { margin:8px 0 0; padding:6px 0 0 13px; border-top:1px solid var(--line); font-size:11px; line-height:1.35; color:var(--mute); }
+.cov-caveats li + li { margin-top:3px; }
+
+/* pendant l'affichage de la couverture, on degage la carte */
+body.coverage-on .callout.station, body.coverage-on .callout.uav, body.coverage-on #feedBox { display:none !important; }
+.callout.patrol div { border-left-color:#e0218a; padding:0 3px 1px; }
+.callout.patrol b { color:#7a1050; }
+
+/* mode Feu : bascule « Zones surveillées » et sa legende */
+body[data-mode=couverture] :is(#zones, #zonesLegend) { display:none !important; }
+#camera { flex-wrap:wrap; max-width:380px; }
+#zones[aria-pressed=true], #zones[aria-pressed=true]:hover { background:var(--ink); border-color:var(--ink); color:#fff; }
+#zonesLegend { flex-basis:100%; width:fit-content; margin:0; }
+#zonesLegend[hidden] { display:none; }
+#zonesLegend span { padding:3px 8px; background:var(--card); border:1px solid var(--line); color:var(--ink); }
+@media (max-width:900px) { #camera { max-width:none; } }

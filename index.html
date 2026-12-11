@@ -7,42 +7,114 @@
   <link rel="icon" href="/favicon.svg" />
   <link rel="stylesheet" href="/src/style.css" />
 </head>
-<body>
-  <div id="banner" title="">Simulation pédagogique — monde synthétique, modèles non calibrés. Ne pas utiliser pour une décision opérationnelle.</div>
+<body data-mode="couverture">
   <div id="view"></div>
 
-  <aside id="left" class="panel">
-    <h2>Couches</h2>
-    <div id="layers"></div>
-    <h2>Météo du scénario</h2>
-    <label>Vent <span id="windV"></span><input id="wind" type="range" min="0" max="60" value="20" /></label>
-    <label>Direction (vers) <span id="wdirV"></span><input id="wdir" type="range" min="0" max="359" value="90" /></label>
-    <label>Humidité du combustible <span id="moistV"></span><input id="moist" type="range" min="3" max="25" value="8" /></label>
-    <h2>Doctrine</h2>
-    <div id="doctrine" class="doc">Chargement…</div>
-    <h2>Relief</h2>
-    <label>Exagération <span id="exagV"></span><input id="exag" type="range" min="10" max="40" value="15" /></label>
+  <header id="head">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4-4 6-4 11a4 4 0 0 0 8 0c0-2-1-3-1-3 3 1 4 4 4 6a7 7 0 0 1-14 0c0-6 6-8 7-14Z" /></svg>
+      <span>SDIS 2A</span>
+    </div>
+    <div class="title">
+      <h1>Corse-du-Sud <i>/</i></h1>
+      <p>Simulateur de feux de forêt</p>
+    </div>
+    <div id="modes" class="seg" role="group" aria-label="Mode d'affichage">
+      <button type="button" data-view="couverture" class="on" aria-pressed="true">Couverture</button>
+      <button type="button" data-view="feu" aria-pressed="false">Feu</button>
+    </div>
+    <dl class="stats">
+      <div><dt>Heure</dt><dd id="clock">14:00:00</dd></div>
+      <div class="opt"><dt>Statut</dt><dd id="status">En cours</dd></div>
+      <div><dt>Feux</dt><dd id="nFires">0</dd></div>
+      <div><dt>Moyens<span class="long"> engagés</span></dt><dd id="nUnits">0</dd></div>
+    </dl>
+  </header>
+
+  <div id="coverageHost" class="col"></div>
+
+  <aside id="left" class="col" aria-label="Réglages du scénario">
+    <section class="card">
+      <h2>Météo</h2>
+      <div class="windrow">
+        <div class="compass" aria-hidden="true"><span>N</span><b id="needle">↑</b></div>
+        <div><strong id="windV"></strong><small>Vent vers <span id="wdirV"></span></small></div>
+      </div>
+      <label>Force du vent<input id="wind" type="range" min="0" max="60" value="20" /></label>
+      <label>Direction (vers)<input id="wdir" type="range" min="0" max="359" value="90" /></label>
+      <label>Humidité du combustible <output id="moistV"></output><input id="moist" type="range" min="3" max="25" value="8" /></label>
+    </section>
+    <details class="card fold" name="reglages">
+      <summary><h2>Calques et relief</h2></summary>
+      <div id="layers" class="chips"></div>
+      <label>Exagération du relief <output id="exagV"></output><input id="exag" type="range" min="10" max="40" value="22" /></label>
+      <div class="legend">
+        <span style="--c:#cfc783">Herbe</span><span style="--c:#8fa35b">Maquis</span><span style="--c:#5f8a3e">Feuillus</span>
+        <span style="--c:#35684a">Conifères</span><span style="--c:#e4ded3">Non combustible</span>
+      </div>
+    </details>
+    <details class="card fold" name="reglages">
+      <summary><h2>Doctrine</h2></summary>
+      <div id="doctrine">Chargement…</div>
+    </details>
   </aside>
 
-  <aside id="right" class="panel">
-    <div id="topbar">
-      <div><b id="clock">14:00:00</b> <span id="status"></span></div>
-      <div class="row">
-        <button id="play">⏸</button>
+  <aside id="right" class="col" aria-label="Suivi opérationnel">
+    <section class="card incidents">
+      <h2>Incidents</h2>
+      <div id="incidents" class="scroll" tabindex="0" role="region" aria-label="Liste des incidents"></div>
+    </section>
+    <section class="card engaged">
+      <div class="tabs" role="tablist" aria-label="Moyens au sol et drones">
+        <button type="button" role="tab" id="tabUnits" aria-controls="panelUnits" aria-selected="true">Moyens engagés</button>
+        <button type="button" role="tab" id="tabDrones" aria-controls="panelDrones" aria-selected="false" tabindex="-1">Drones<i id="droneCount" hidden></i></button>
+      </div>
+      <div id="panelUnits" class="panel" role="tabpanel" aria-labelledby="tabUnits">
+        <p id="tally" hidden></p>
+        <div id="units" class="scroll" tabindex="0" role="region" aria-label="Liste des moyens engagés"></div>
+        <p id="idle"></p>
+      </div>
+      <div id="panelDrones" class="panel" role="tabpanel" aria-labelledby="tabDrones" hidden>
+        <div id="drones" class="scroll" role="region" aria-label="Liste des drones"></div>
+        <p id="droneNote">Drones hypothétiques : flotte et performances non sourcées.</p>
+      </div>
+    </section>
+  </aside>
+
+  <section id="feedBox" aria-label="Vue drone simulée" hidden>
+    <header><b id="feedTitle">Vue drone</b><small>simulée · hypothèse</small><button type="button" id="feedClose" aria-label="Fermer la vue drone">✕</button></header>
+    <div id="feed"></div>
+  </section>
+
+  <div id="camera">
+    <button type="button" id="overview" title="Glisser : tourner · Molette ou pincer : zoomer · Clic droit : déplacer">Vue d'ensemble</button>
+    <button type="button" id="focus" disabled>Voir le feu</button>
+    <button type="button" id="zones" aria-pressed="false" title="Teinte les zones où un départ de feu serait découvert par la vue ou l'accès (hypothèses de couverture)">Zones surveillées</button>
+    <button type="button" id="toggleLeft" class="narrow" aria-controls="left" aria-expanded="false">Réglages</button>
+    <div id="zonesLegend" class="legend" hidden><span style="--c:#2e9e5b">Surveillé</span><span style="--c:#d6402f">Non surveillé</span></div>
+  </div>
+  <p id="hint" role="status"></p>
+
+  <section id="dock" class="card" aria-label="Commandes de simulation">
+    <div id="scenario" class="seg" role="group" aria-label="Scénario simulé" title="Changer de scénario réinitialise les feux en cours. Détection par la couverture (hypothèse) : alerte 2 min après qu'une zone vue ou accessible brûle ; sinon appel du public à 120 min.">
+      <button type="button" data-scenario="sans" aria-pressed="false">Aujourd'hui</button>
+      <button type="button" data-scenario="avec" class="on" aria-pressed="true">Avec notre solution</button>
+    </div>
+    <div class="transport">
+      <button id="play" class="round" aria-label="Pause ou reprise">❚❚</button>
+      <div class="seg" role="group" aria-label="Vitesse">
         <button data-speed="1">1×</button><button data-speed="10" class="on">10×</button>
         <button data-speed="60">60×</button><button data-speed="300">300×</button>
       </div>
-      <div class="row">
-        <button id="report" class="big">🔥 Signaler un feu</button>
-        <button id="reset">Réinitialiser</button>
-      </div>
-      <div id="hint"></div>
+      <button id="reset">Réinitialiser</button>
+      <button id="logToggle" aria-expanded="false" aria-controls="logList">Journal ▴</button>
+      <button id="report" class="primary">Signaler un feu</button>
     </div>
-    <h2>Alertes et moyens engagés</h2>
-    <div id="units"></div>
-  </aside>
+    <div id="logList" aria-live="polite" tabindex="0" aria-label="Journal d'événements"></div>
+  </section>
 
-  <section id="log" class="panel"><h2>Journal d'événements</h2><div id="logList"></div></section>
+  <footer id="banner" tabindex="0" title="Simulation pédagogique — modèles non calibrés. Ne pas utiliser pour une décision opérationnelle. Données : © contributeurs OpenStreetMap (ODbL), Copernicus DEM GLO-30, IGN BD Forêt et Admin Express.">Simulation pédagogique — pas pour une décision opérationnelle.</footer>
+  <div id="loading">Construction de la maquette…</div>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>
